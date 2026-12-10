@@ -120,6 +120,10 @@
   document.getElementById("nav-slot").outerHTML = nav + nav3;
   document.getElementById("footer-slot").outerHTML = footer + footer3;
 
+  // main shows View 3 only, so the view switcher is turned off here (it stays on the staging branch).
+  const SHOW_VIEW_SWITCHER = false;
+  if (!SHOW_VIEW_SWITCHER) return;
+
   // Bottom tab bar: switch between design views (remembered across pages).
   const views = [["1", "View 1"], ["2", "View 2"], ["3", "View 3"]];
   const bar = document.createElement("div");
