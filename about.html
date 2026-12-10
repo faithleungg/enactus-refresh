@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enactus SFU — About</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.dataset.view = localStorage.getItem("enactus-view") || "1";</script>
+</head>
+<body data-page="about">
+  <div id="nav-slot"></div>
+
+  <main>
+    <!-- Header (170:2816) -->
+    <section class="page-header about-header photo-bg">
+      <div class="bg" aria-hidden="true"><div class="img-wrap"><img src="assets/hero-bg.png" alt=""></div><div class="fade"></div></div>
+      <h1 class="t-display">About Enactus SFU</h1>
+      <p class="t-lead op-80 fixed-w">Welcome to the journey of Enactus SFU, where innovation, passion, and excellence have been our guiding principles for 32 years. Enactus is a global organization that uses entrepreneurial action as a catalyst for progress, taking the concepts of social entrepreneurship and the triple bottom-line to heart.</p>
+    </section>
+
+    <!-- Photos (170:2819) -->
+    <section class="about-photos">
+      <div class="ph" style="aspect-ratio:577/800"><img src="assets/about-1.png" alt="" style="left:-53.9%;top:-0.01%;width:207.97%;height:100.01%"></div>
+      <div class="ph" style="aspect-ratio:600/832"><img src="assets/about-2.png" alt="" style="left:-79.75%;top:-1.8%;width:211.72%;height:101.8%"></div>
+      <div class="ph" style="aspect-ratio:577/800"><img src="assets/about-3.png" alt="" style="left:-115.2%;top:-16.87%;width:290.37%;height:139.54%"></div>
+    </section>
+
+    <!-- Our Impact (170:2823) -->
+    <section class="about-impact">
+      <h2 class="t-h1">Our Impact</h2>
+      <div class="copy t-lead op-80">
+        <p>We tackle community issues by turning challenges into opportunities to innovate. We empower students to develop skills, take initiative, and become future leaders. Over the past 8 years, our team has dedicated over <span class="hl">115,000</span> volunteer hours, impacting the lives of <span class="hl">8,600+</span> individuals.</p>
+        <p>As one of the largest student organizations at the Beedie School of Business, we hold a strong legacy of competitive excellence - consistently placing at Enactus Canada’s Regional and National Expositions, including multiple podium finishes in recent years.</p>
+      </div>
+    </section>
+
+    <!-- SDGs (170:2828) -->
+    <section class="about-sdg">
+      <img src="assets/sdg.png" alt="UN Sustainable Development Goals our projects address">
+      <h2 class="t-h1">This year, our projects aim to address 15<br>United Nations Sustainable Development Goals.</h2>
+    </section>
+
+    <!-- Team — View 1 (170:2831) -->
+    <section class="about-team" data-view-only="1">
+      <div class="head">
+        <h2 class="t-h1">Meet the faces behind Enactus SFU.</h2>
+        <p class="t-lead">Our team brings together SFU students across business, science, communications, design, engineering, and blahblahblah.</p>
+      </div>
+      <div class="row">
+        <div class="team-tiles">
+          <div class="team-tile"><div class="ic"><img src="assets/ic-crown.svg" alt=""></div><p class="t-lead">Presidential</p></div>
+          <div class="team-tile"><div class="ic"><img src="assets/ic-email.svg" alt=""></div><p class="t-lead">External</p></div>
+          <div class="team-tile"><div class="ic"><img src="assets/ic-user.svg" alt=""></div><p class="t-lead">Internal</p></div>
+          <div class="team-tile"><div class="ic money"><img src="assets/ic-money.svg" alt=""></div><p class="t-lead">Finance</p></div>
+          <div class="team-tile"><div class="ic"><img src="assets/ic-calendar.svg" alt=""></div><p class="t-lead">Events</p></div>
+          <div class="team-tile"><div class="ic"><img src="assets/ic-camera.svg" alt=""></div><p class="t-lead">Marketing</p></div>
+          <div class="team-tile"><div class="ic"><img src="assets/team-skyes.png" alt="" style="left:-8.45%;top:-6.06%;width:113.49%;height:119.02%"></div><p class="t-lead">Skyes</p></div>
+          <div class="team-tile"><div class="ic"><img src="assets/team-unify.svg" alt=""></div><p class="t-lead">Unify</p></div>
+          <div class="team-tile"><div class="ic"><img class="cover" src="assets/team-nextspark.png" alt=""></div><p class="t-lead">NextSpark</p></div>
+          <div class="team-tile"><div class="ic"><img src="assets/team-alara.png" alt="" style="left:-12.48%;top:20.7%;width:124.73%;height:70.16%"></div><p class="t-lead">Alara</p></div>
+          <div class="team-tile"><div class="ic"><img src="assets/team-secondsavour.png" alt="" style="left:-4.54%;top:11.61%;width:108.47%;height:75.07%"></div><p class="t-lead">Second Savour</p></div>
+          <div class="team-tile"><div class="ic"><img src="assets/team-renovo.png" alt="" style="left:16.77%;top:-0.7%;width:65.91%;height:98.87%"></div><p class="t-lead">Renovo</p></div>
+        </div>
+        <div class="team-people" id="people"></div>
+      </div>
+    </section>
+
+    <!-- Team — View 2 (176:4887): tabbed team filter + 4-column member cards -->
+    <section class="about-team team-v2" data-view-only="2">
+      <div class="head">
+        <h2 class="t-h1">Meet the faces behind Enactus SFU.</h2>
+        <p class="t-lead">Our team brings together SFU students across business, science, communications, design, engineering, and blahblahblah.</p>
+      </div>
+      <div class="team-v2-body">
+        <div class="team-tabs" id="team-tabs" role="tablist"></div>
+        <div class="member-grid" id="member-grid"></div>
+      </div>
+      <button class="tabs-next" id="tabs-next" aria-label="More teams"><img src="assets/chevron-right.svg" alt=""></button>
+    </section>
+
+    <!-- Partners (170:2910) -->
+    <section class="about-partners" id="partners">
+      <div class="head">
+        <h2 class="t-h1">Our Partners</h2>
+        <a class="btn btn-primary light-text t-btn" href="mailto:president@enactussfu.com">Partner With Us</a>
+      </div>
+      <div class="partner-grid" id="partner-grid"></div>
+    </section>
+  </main>
+
+  <div id="footer-slot"></div>
+  <script src="partials.js"></script>
+  <script>
+    // Team member cards (placeholders, as in Figma)
+    document.getElementById("people").innerHTML = Array.from({ length: 4 }, () => `
+      <div class="person">
+        <div class="avatar"></div>
+        <div class="info">
+          <p class="name">First Last</p>
+          <div class="meta t-body"><p class="op-80">Position</p><p class="op-80">Faculty/Major</p></div>
+          <a href="#" aria-label="LinkedIn"><img class="li" src="assets/ic-linkedin.svg" alt=""></a>
+        </div>
+      </div>`).join("");
+
+
+    // View 2 team section
+    const teams = ["Presidential", "External", "Internal", "Events", "Finance", "Marketing", "SKYES", "Unify", "Second Savour", "NextSpark", "Alara", "Renovo"];
+    const tabsEl = document.getElementById("team-tabs");
+    tabsEl.innerHTML = teams.map((t, i) => `<button class="team-tab${i === 0 ? " active" : ""}" role="tab" aria-selected="${i === 0}">${t}</button>`).join("");
+    tabsEl.addEventListener("click", e => {
+      const tab = e.target.closest(".team-tab"); if (!tab) return;
+      tabsEl.querySelectorAll(".team-tab").forEach(b => { b.classList.toggle("active", b === tab); b.setAttribute("aria-selected", b === tab); });
+      tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
+    });
+    document.getElementById("tabs-next").addEventListener("click", () => tabsEl.scrollBy({ left: 400, behavior: "smooth" }));
+    document.getElementById("member-grid").innerHTML = Array.from({ length: 8 }, () => `
+      <div class="member">
+        <div class="photo"></div>
+        <div class="info">
+          <p class="name">First Last</p>
+          <div class="meta t-body"><p class="op-80">Position</p><p class="op-80">Faculty/Major</p></div>
+          <a href="#" aria-label="LinkedIn"><img class="li" src="assets/ic-linkedin.svg" alt=""></a>
+        </div>
+      </div>`).join("");
+
+    // Partner logos: exact box size + placement per cell from Figma.
+    // c = centered in cell; otherwise [left, top]. crop = [left, top, width, height] in % for cropped fills.
+    const P = [
+      { w: 243, h: 53, c: 1, crop: [-10.75, -49.29, 121.51, 197.14] },
+      { w: 226, h: 84, c: 1 },
+      { w: 267, h: 69, c: 1 },
+      { w: 281, h: 57, at: [34.97, 72.6] },
+      { w: 281, h: 70, at: [34.96, 66.6] },
+      { w: 201, h: 94, c: 1 },
+      { w: 245, h: 90, c: 1 },
+      { w: 231.979, h: 98.836, c: 1, crop: [1, 0, 99.41, 100] },
+      { w: 208, h: 124, at: [71.97, 39.85] },
+      { w: 263, h: 138, at: [43.96, 32.85] },
+      { w: 162, h: 102, c: 1 },
+      { w: 210, h: 87, at: [70.99, 58.1] },
+      { w: 248, h: 76, c: 1 },
+      { w: 167, h: 136, c: 1, crop: [-32.75, -19.11, 161.11, 148.65] },
+      { w: 280, h: 60, at: [35.96, 72.1] },
+      { w: 240, h: 180, at: [56, 12.35] },
+      { w: 157, h: 149, c: 1, crop: [-73.39, -39.57, 258.06, 181.7] },
+      { w: 186, h: 118, c: 1, crop: [-5.72, 0, 112.72, 100] },
+      { w: 233, h: 106, at: [58.97, 49.35] },
+      { w: 254, h: 53, at: [48.96, 75.35] },
+      { w: 238, h: 103, at: [57, 50.6] },
+      { w: 225, h: 132, at: [62.99, 35.6] },
+      { w: 127, h: 125, at: [111.98, 38.6], crop: [-21.25, -22.13, 141.64, 143.68] },
+      { w: 229, h: 183, at: [60.97, 9.6] },
+      { w: 311, h: 75, at: [19.96, 63.6], crop: [0, -79.17, 100, 252.08] },
+    ];
+    document.getElementById("partner-grid").innerHTML = P.map((p, i) => {
+      const pos = p.c ? "" : `left:${p.at[0]}px;top:${p.at[1]}px;`;
+      const img = p.crop
+        ? `<img class="crop" src="assets/partner-${i + 1}.png" alt="" style="left:${p.crop[0]}%;top:${p.crop[1]}%;width:${p.crop[2]}%;height:${p.crop[3]}%">`
+        : `<img src="assets/partner-${i + 1}.png" alt="">`;
+      return `<div class="partner-cell"><div class="logo${p.c ? " c" : ""}" style="${pos}width:${p.w}px;height:${p.h}px">${img}</div></div>`;
+    }).join("");
+  </script>
+</body>
+</html>
