@@ -1,0 +1,21 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="34.7332" height="36.1324" viewBox="0 0 34.7332 36.1324" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Group 2">
+<path id="Union" d="M12.6081 36.042L12.7468 18.0234L29.5466 17.8984L12.6081 36.042ZM29.5486 17.8945L12.7478 18.0195L12.8864 0L29.5486 17.8945Z" fill="url(#paint0_linear_0_102)"/>
+<path id="Vector 10" d="M0.103843 22.6114L12.7104 22.5177L12.6065 36.0387L0.103843 22.6114Z" fill="url(#paint1_linear_0_102)"/>
+<path id="Polygon 1" d="M29.5439 17.8976L34.6905 23.4207L24.3118 23.4978L29.5439 17.8976Z" fill="url(#paint2_linear_0_102)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_102" x1="21.0783" y1="1.09203e-07" x2="13.2523" y2="36.1813" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE66D"/>
+<stop offset="1" stop-color="#FFC220"/>
+</linearGradient>
+<linearGradient id="paint1_linear_0_102" x1="3.75094" y1="26.2775" x2="12.6575" y2="22.3963" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFC220"/>
+<stop offset="1" stop-color="#EF9E00"/>
+</linearGradient>
+<linearGradient id="paint2_linear_0_102" x1="34.6905" y1="23.4207" x2="26.9018" y2="20.4419" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFC220"/>
+<stop offset="1" stop-color="#EF9E00"/>
+</linearGradient>
+</defs>
+</svg>

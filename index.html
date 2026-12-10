@@ -6,19 +6,22 @@
   <title>Enactus SFU — Home</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Anek+Latin:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles-v3.css">
   <script>document.documentElement.dataset.view = localStorage.getItem("enactus-view") || "1";</script>
 </head>
 <body class="page-home" data-page="home">
   <div id="nav-slot"></div>
 
-  <main>
+  <main data-view-hide="3">
     <!-- Hero (170:2434) -->
     <section class="home-hero photo-bg">
       <div class="bg" aria-hidden="true"><div class="img-wrap"><img src="assets/hero-bg.png" alt=""></div><div class="fade"></div></div>
-      <h1 class="t-display">Enactus SFU empowers students<br>to build projects for positive impact.</h1>
-      <p class="t-lead op-80">What others see as challenges, we see as opportunities to innovate. Each year, we continue to expand sustainable projects, empowering students with entrepreneurial skills and become future leaders.</p>
+      <div class="hero-copy">
+        <h1 class="t-display">Enactus SFU empowers students<br>to build projects for positive impact.</h1>
+        <p class="t-lead op-80">What others see as challenges, we see as opportunities to innovate. Each year, we continue to expand sustainable projects, empowering students with entrepreneurial skills and become future leaders.</p>
+      </div>
       <div class="ctas">
         <a class="btn btn-primary t-btn" href="about.html#partners">Partner With Us</a>
         <a class="btn btn-outline t-btn" href="projects.html">View our Projects <img class="arrow" src="assets/arrow-light.svg" alt=""></a>
@@ -111,6 +114,88 @@
       </div>
     </section>
   </main>
+
+  <!-- ===== View 3 — Home (170:2409) ===== -->
+  <main class="v3" data-view-only="3">
+    <section class="h-hero">
+      <div class="bg" aria-hidden="true"><div class="img"><img src="assets/v3/home-hero.jpg" alt=""></div><div class="fade"></div></div>
+      <div class="copy">
+        <h1 class="h1">Enactus SFU empowers students<br>to build projects for positive impact.</h1>
+        <p class="p20">What others see as challenges, we see as opportunities to innovate. Each year, we continue to expand sustainable projects, empowering students with entrepreneurial skills and become future leaders.</p>
+      </div>
+      <div class="ctas">
+        <a class="btn3 btn3-primary" href="about.html#partners">Partner With Us</a>
+        <a class="btn3 btn3-outline" href="projects.html">View our Projects <img class="arrow" src="assets/v3/arrow-light.svg" alt=""></a>
+      </div>
+    </section>
+
+    <section class="h-gallery">
+      <div class="side">
+        <div class="tile"><img src="assets/v3/home-1.jpg" alt=""></div>
+        <div class="tile"><img src="assets/v3/home-2.jpg" alt=""></div>
+      </div>
+      <div class="h-video">
+        <p class="ph-note">*video, to be put in soon*</p>
+        <img src="assets/video-poster.png" alt="Enactus SFU highlight video">
+        <button class="audio-toggle muted" aria-label="Unmute video" onclick="this.classList.toggle('muted'); this.setAttribute('aria-label', this.classList.contains('muted') ? 'Unmute video' : 'Mute video')">
+          <img src="assets/v3/audio.svg" alt=""><span class="slash"></span>
+        </button>
+      </div>
+      <div class="side">
+        <div class="tile"><img src="assets/v3/home-3.jpg" alt=""></div>
+        <div class="tile"><img class="crop-4" src="assets/v3/home-4.jpg" alt=""></div>
+      </div>
+    </section>
+
+    <section class="h-values">
+      <p class="h2">Our values drive us to challenge convention,<br>create meaningful impact, and continuously grow.</p>
+      <div class="row">
+        <div class="box"><p class="ph-note">*metrics, to be added*</p></div>
+        <div class="list">
+          <div class="h-value"><img src="assets/v3/construction.svg" alt=""><div class="txt"><h3 class="h3">Innovation</h3><p class="body">We bring innovation to all of our initiatives and push our projects past their limits. We strive to be better than we were yesterday.</p></div></div>
+          <div class="h-value"><img src="assets/v3/groups.svg" alt=""><div class="txt"><h3 class="h3">Connection</h3><p class="body">We foster a work hard play hard culture, bringing passion and joy to our work. We bring energy, purpose, and heart to everything we do.</p></div></div>
+          <div class="h-value"><img src="assets/v3/interests.svg" alt=""><div class="txt"><h3 class="h3">Growth</h3><p class="body">We hold ourselves to the highest standards in every project, always striving to exceed expectations. We pursue continuous growth.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="h-projects">
+      <div class="head">
+        <h2 class="h2">Our Projects</h2>
+        <div class="cta">
+          <p class="body">Have an idea that could make a difference? We’re always looking for passionate students ready to turn bold ideas into meaningful impact.</p>
+          <a class="btn3 btn3-primary t-dark" href="mailto:president@enactussfu.com">Get in Touch <img class="arrow" src="assets/v3/arrow-dark.svg" alt=""></a>
+        </div>
+      </div>
+      <div class="h-grid" id="v3-home-grid"></div>
+    </section>
+  </main>
+  <script>
+    // Home project cards (170:2481) + hover states (190:9509). Logos are the Figma vector fills clipped by their mask images.
+    (function () {
+      const m = (name, l, t, w, h, img, mpos, msize) => `<span class="mask" style="left:${l}px;top:${t}px;width:${w}px;height:${h}px;-webkit-mask-image:url(assets/v3/logo-${name}-mask.png);mask-image:url(assets/v3/logo-${name}-mask.png);-webkit-mask-size:${msize || `${w}px ${h}px`};mask-size:${msize || `${w}px ${h}px`};-webkit-mask-position:${mpos || "0 0"};mask-position:${mpos || "0 0"}"><img src="assets/v3/${img}" alt=""></span>`;
+      const cards = [
+        ["SKYES", m("skyes", -5.94, 0, 66, 69.211, "logo-skyes.svg"), `<img src="assets/v3/hover-skyes.jpg" alt="" style="left:-10.81%;top:-21.24%;width:121.48%;height:142.56%">`,
+          "Empowering underserved youth across South and Southeast Asia with the skills and confidence to turn ideas into businesses."],
+        ["Unify", `<img src="assets/v3/logo-unify.svg" alt="" style="inset:0;width:100%;height:100%">`, `<img src="assets/v3/hover-unify.png" alt="" style="left:-0.08%;top:-0.06%;width:120.47%;height:100.06%">`,
+          "Helping newcomers navigate life in Canada through personalized guidance, AI-powered support, and community connections."],
+        ["NextSpark", m("nextspark", -4.65, 1, 71, 63.16, "logo-nextspark.svg"), `<img class="cover" src="assets/v3/hover-nextspark.jpg" alt="">`,
+          "Making STEM education accessible through hands-on learning kits and interactive workshops that bring real-world science to life."],
+        ["Renovo", m("renovo", -7.41, 0, 43.516, 63.824, "logo-renovo.png", "-0.242px 0px", "44px 64.549px"), `<img class="cover bottom" src="assets/v3/hover-renovo.jpg" alt="">`,
+          "Empowering Indigenous entrepreneurs through mentorship, business development, and seed funding to build communities."],
+        ["Alara", m("alara", -13.3, 0, 127.6, 64, "logo-alara.svg", "0 0", "127.602px 64px"), `<img src="assets/v3/hover-alara.jpg" alt="" style="left:0;top:-105.53%;width:110.83%;height:272.07%">`,
+          "Developing biodegradable bioplastics from natural resources to combat plastic pollution and advance a more sustainable future."],
+        ["Second Savour", m("secondsavour", -2.94, 2, 96.074, 66.49, "logo-secondsavour.svg"), `<img src="assets/v3/hover-secondsavour.jpg" alt="" style="left:-0.03%;top:-0.03%;width:100.14%;height:103.52%">`,
+          "Giving discarded citrus peels a second life by transforming food excess into delicious, sustainable candied treats."],
+      ];
+      document.getElementById("v3-home-grid").innerHTML = cards.map(([name, logo, hover, desc]) => `
+        <a class="h-card" href="projects.html">
+          <div class="hover-bg" aria-hidden="true"><div class="ph">${hover}</div></div>
+          <div class="logo" role="img" aria-label="${name} logo">${logo}</div>
+          <div class="txt"><h3 class="h3">${name}</h3><p class="body">${desc}</p></div>
+        </a>`).join("");
+    })();
+  </script>
 
   <div id="footer-slot"></div>
   <script src="partials.js"></script>

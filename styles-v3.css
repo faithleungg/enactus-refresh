@@ -1,0 +1,353 @@
+:root { --fill3: #131313; } /* View 3 container + footer fill (was #0a0a0a; lifted so cards read against the black page) */
+/* Enactus SFU — View 3 (Figma section 170:2408)
+   Values mirror the Figma auto layout 1:1 at the 1920px frame width (1840px content).
+   Fixed Figma widths become flex ratios / max-widths so the layout still holds at 1280–1440. */
+
+html[data-view="3"] body { background: #000; }
+
+/* ---------- Type ---------- */
+.v3 .h1 { font-weight: 700; font-size: 40px; line-height: 1.4; letter-spacing: -1px; }
+.v3 .h2 { font-weight: 500; font-size: 32px; line-height: 1.4; letter-spacing: -0.8px; }
+.v3 .h3 { font-weight: 700; font-size: 20px; line-height: 1.4; letter-spacing: -0.5px; }
+.v3 .s20 { font-weight: 600; font-size: 20px; line-height: 1.4; letter-spacing: -0.5px; }
+.v3 .p20 { font-weight: 500; font-size: 20px; line-height: 1.4; letter-spacing: -0.5px; }
+.v3 .body { font-weight: 500; font-size: 16px; line-height: 1.4; letter-spacing: -0.4px; }
+.v3 .op-50 { opacity: 0.5; }
+.v3 .op-60 { opacity: 0.6; }
+.v3 .op-80 { opacity: 0.8; }
+.v3 .gold { color: #ffe66d; }
+
+/* ---------- Buttons ---------- */
+.v3 .btn3 {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex-shrink: 0;
+  padding: 12px 16px; border-radius: 8px;
+  font-weight: 600; font-size: 16px; line-height: 1.4; letter-spacing: -0.4px; white-space: nowrap;
+  transition: filter .15s ease, background-color .15s ease;
+}
+.v3 .btn3 .arrow { width: 11px; height: 8px; }
+.v3 .btn3-primary { background: var(--primary); color: #000; }
+.v3 .btn3-primary.t-dark { color: var(--surface-a0); }
+.v3 .btn3-primary.t-light { color: var(--neutral-50); }
+.v3 .btn3-primary:hover { filter: brightness(1.08); }
+.v3 .btn3-outline { background: var(--bg); border: 1px solid var(--line-50); color: var(--slate-50); }
+.v3 .btn3-outline:hover { background: #171717; }
+
+/* ---------- Nav (Home 170:2410 — used on every page) ---------- */
+.v3-nav {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  width: 100%; padding: 24px 40px; background: #000;
+  position: sticky; top: 0; z-index: 50;
+}
+.v3-nav-logo { display: grid; width: 20.001px; height: 20.806px; }
+.v3-nav-logo img { grid-area: 1 / 1; width: 100%; height: 100%; }
+.v3-nav-links {
+  display: flex; align-items: center; gap: 32px;
+  font-weight: 500; font-size: 16px; line-height: 1.4; letter-spacing: -0.24px; white-space: nowrap;
+}
+.v3-nav-links a { color: var(--neutral-500); transition: color .15s ease; }
+.v3-nav-links a:hover, .v3-nav-links a.active { color: var(--neutral-50); }
+.v3-nav-theme { position: relative; width: 24px; height: 24px; overflow: hidden; }
+.v3-nav-theme img { position: absolute; inset: 3.33%; width: 93.34%; height: 93.34%; } /* group at 8.33% with its -5% stroke bleed */
+
+/* ---------- Footer (190:8531) ---------- */
+.v3-footer {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 40px;
+  width: 100%; padding: 40px; background: var(--fill3);
+  font-weight: 500; font-size: 16px; line-height: 1.4; letter-spacing: -0.4px;
+}
+.v3-fleft { display: flex; flex-direction: column; justify-content: space-between; width: 538px; max-width: 100%; height: 450px; flex-shrink: 1; }
+.v3-ftop { display: flex; flex-direction: column; gap: 40px; width: 100%; }
+.v3-fbrand-block { display: flex; flex-direction: column; gap: 24px; width: 100%; }
+.v3-fbrand { display: flex; gap: 14.679px; align-items: flex-end; }
+.v3-flogo { display: grid; width: 34.733px; height: 36.132px; }
+.v3-flogo img { grid-area: 1 / 1; width: 100%; height: 100%; }
+.v3-fwordmark { font-weight: 700; font-size: 29.64px; line-height: 1.1; letter-spacing: -0.741px; color: var(--brand-yellow); text-shadow: 0 0 3.087px #ffc22080; white-space: nowrap; }
+.v3-fblurb { color: #fff; }
+.v3-fnews { display: flex; flex-direction: column; gap: 12px; width: 348px; max-width: 100%; }
+.v3-fhead { color: var(--footer-head); white-space: nowrap; }
+.v3-finput {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
+  padding: 12px; border-radius: 8px; background: var(--neutral-50); border: 0.75px solid var(--neutral-200);
+}
+.v3-finput input { flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; letter-spacing: inherit; color: var(--surface-a0); }
+.v3-finput input::placeholder { color: var(--neutral-400); }
+.v3-finput button, .v3-finput img { width: 24px; height: 24px; flex-shrink: 0; }
+.v3-fsocial { display: flex; flex-direction: column; gap: 12px; }
+.v3-fsocials { display: flex; gap: 12px; align-items: center; }
+.v3-fsocials a { position: relative; width: 32px; height: 32px; transition: opacity .15s ease; }
+.v3-fsocials a:hover { opacity: .8; }
+.v3-fsocials img { position: absolute; left: 5px; top: 5px; width: 22px; height: 22px; }
+.v3-fland { color: var(--gray-400); white-space: nowrap; }
+.v3-fcols { display: flex; gap: 80px; align-items: flex-start; flex-shrink: 0; }
+.v3-fcol { display: flex; flex-direction: column; gap: 20px; }
+.v3-fcol:first-child { width: 108px; }
+.v3-fcol ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.v3-fcol a { color: #fff; white-space: nowrap; transition: opacity .15s ease; }
+.v3-fcol a:hover { opacity: .7; }
+
+/* ---------- Photo page header (189:8086 / 170:3172 / 170:3330 / 189:7657) ---------- */
+.v3 .v3-head {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 12px;
+  aspect-ratio: 1920 / 600; padding: 40px; width: 100%; color: var(--neutral-50); /* keeps the Figma 1920×600 proportion at every width, so photo crops never stretch */
+}
+.v3 .v3-head > .bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.v3 .v3-head > .bg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
+.v3 .v3-head > .bg .fade { position: absolute; inset: 0; }
+.v3 .v3-head > *:not(.bg) { position: relative; }
+.v3 .v3-head h1 { width: 100%; }
+
+/* =====================================================================
+   HOME (170:2409)
+   ===================================================================== */
+.v3 .h-hero {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 64px;
+  aspect-ratio: 1920 / 966; padding: 40px max(40px, calc((100% - 1080px) / 2)); width: 100%; /* 966 tall at 1920, scales with width */
+}
+.v3 .h-hero > .bg { position: absolute; inset: 0; pointer-events: none; }
+.v3 .h-hero > .bg .img { position: absolute; inset: 0; opacity: 0.15; overflow: hidden; }
+.v3 .h-hero > .bg .img img { position: absolute; left: 0; top: -29.75%; width: 100%; height: 141.49%; max-width: none; object-fit: cover; } /* Figma crop box is 1.405:1 but the photo is 1.5:1 — cover keeps it unstretched */
+.v3 .h-hero > .bg .fade { position: absolute; inset: 0; background: linear-gradient(to bottom, #0a0a0a00 58.401%, #0a0a0a); }
+.v3 .h-hero > *:not(.bg) { position: relative; }
+.v3 .h-hero .copy { display: flex; flex-direction: column; gap: 40px; align-items: center; width: 100%; text-align: center; color: var(--neutral-50); }
+.v3 .h-hero .copy p { width: 808px; max-width: 100%; }
+.v3 .h-hero .ctas { display: flex; gap: 8px; align-items: flex-start; }
+
+.v3 .h-gallery { display: flex; gap: 8px; align-items: center; padding: 64px 40px; width: 100%; }
+.v3 .h-gallery .side { flex: 1 0 0; min-width: 1px; align-self: stretch; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.v3 .h-gallery .tile { flex: 1 0 0; min-height: 1px; position: relative; border-radius: 4px; overflow: hidden; }
+.v3 .h-gallery .tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
+.v3 .h-gallery .tile img.crop-4 { inset: auto; left: -0.02%; top: -25.91%; width: 135.79%; height: 142.21%; max-width: none; object-fit: cover; }
+.v3 .h-video { position: relative; flex-shrink: 0; width: calc((100% - 16px) * 0.49891); aspect-ratio: 910.03 / 600; border-radius: 4px; overflow: hidden; background: #111; } /* 910.03 of 1824.03 */
+.v3 .h-video > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+.v3 .h-values { display: flex; flex-direction: column; gap: 40px; padding: 64px 40px; width: 100%; }
+.v3 .h-values > p { width: 920px; max-width: 100%; color: var(--neutral-50); }
+.v3 .h-values .row { display: flex; gap: 40px; align-items: flex-start; width: 100%; }
+.v3 .h-values .box { flex: 910 1 0; min-width: 0; align-self: stretch; background: #000; border: 1px solid #ffffff4d; border-radius: 4px; padding: 80px; display: flex; align-items: center; justify-content: center; }
+/* placeholder notes over content that is still coming */
+.v3 .ph-note { font-size: 14px; line-height: 1.4; font-style: italic; color: var(--neutral-50); opacity: .7; text-align: center; }
+.v3 .h-video > .ph-note { position: absolute; inset: 0; z-index: 1; pointer-events: none; display: flex; align-items: center; justify-content: center; margin: 0; background: #0006; opacity: 1; color: #ffffffb3; }
+.v3 .h-values .list { flex: 890 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
+.v3 .h-value { display: flex; gap: 40px; align-items: flex-start; padding: 24px; background: var(--fill3); width: 100%; }
+.v3 .h-value > img { width: 24px; height: 24px; flex-shrink: 0; }
+.v3 .h-value .txt { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 16px; }
+.v3 .h-value .txt .h3 { color: var(--neutral-50); }
+.v3 .h-value .txt .body { color: var(--neutral-300); }
+
+.v3 .h-projects { display: flex; flex-direction: column; gap: 40px; padding: 64px 40px; width: 100%; }
+.v3 .h-projects .head { display: flex; gap: 16.79%; align-items: flex-start; width: 100%; } /* 309 / 1840 */
+.v3 .h-projects .head h2 { flex: 920 1 0; min-width: 0; color: var(--neutral-50); }
+.v3 .h-projects .head .cta { flex: 611 1 0; min-width: 0; display: flex; flex-direction: column; gap: 24px; align-items: flex-start; color: var(--neutral-50); }
+.v3 .h-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.v3 .h-card {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 96px; align-items: flex-start;
+  padding: 40px; border-radius: 4px; background: var(--fill3); overflow: hidden;
+}
+/* Hover state (190:9509): black fill + project photo at 30% */
+.v3 .h-card .hover-bg { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+.v3 .h-card .hover-bg .ph { position: absolute; inset: 0; opacity: 0.3; overflow: hidden; }
+.v3 .h-card .hover-bg img { position: absolute; max-width: none; object-fit: cover; } /* crops are Figma %s; cover stops them stretching when the card isn't 608×328 */
+.v3 .h-card .hover-bg img.cover { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.v3 .h-card .hover-bg img.cover.bottom { object-position: bottom; }
+.v3 .h-card:hover .hover-bg, .v3 .h-card:focus-visible .hover-bg { opacity: 1; }
+.v3 .h-card .logo { position: relative; width: 147px; height: 64px; overflow: hidden; flex-shrink: 0; zoom: 0.625; } /* logos drawn on Figma's 64px box, shown at 40px tall (widths scale with them) */
+.v3 .h-card .logo > * { position: absolute; display: block; max-width: none; }
+.v3 .h-card .logo .mask { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-mode: alpha; mask-mode: alpha; }
+.v3 .h-card .logo .mask img { width: 100%; height: 100%; }
+.v3 .h-card .txt { position: relative; display: flex; flex-direction: column; gap: 16px; width: 100%; }
+.v3 .h-card .txt .h3 { color: #fff; }
+.v3 .h-card .txt .body { color: var(--neutral-300); line-height: 1.5; }
+
+/* =====================================================================
+   ABOUT (189:8061)
+   ===================================================================== */
+.v3 .a-head > .bg img.crop { inset: auto; left: -4.79%; top: -71.84%; width: 109.53%; height: 233.7%; object-fit: fill; }
+.v3 .a-head > .bg .fade { background: linear-gradient(to bottom, #00000000 15%, #000000cc 62%, #000000e6 100%); } /* darker than Figma (0→60%) so the title reads */
+.v3 .a-head p { width: 865px; max-width: 100%; }
+
+.v3 .a-photos { display: flex; gap: 8px; align-items: center; padding: 64px 40px; width: 100%; }
+.v3 .a-photos .ph { flex: 1 0 0; min-width: 1px; position: relative; border-radius: 4px; overflow: hidden; aspect-ratio: 577 / 800; }
+.v3 .a-photos .ph:nth-child(2) { aspect-ratio: 600 / 832; }
+.v3 .a-photos .ph img { position: absolute; max-width: none; }
+
+.v3 .a-impact { height: calc(100vh - 72px + 60vh); width: 100%; } /* taller than a screen: the content below stays pinned in the middle for the extra 60vh of scrolling */
+.v3 .a-impact > .stick { position: sticky; top: 72px; height: calc(100vh - 72px); will-change: transform, opacity; display: flex; flex-direction: column; gap: 40px; align-items: center; justify-content: center; padding: 80px 40px; text-align: center; color: var(--neutral-50); }
+@media (prefers-reduced-motion: reduce) { .v3 .a-impact { height: auto; } .v3 .a-impact > .stick { position: static; height: auto; } }
+.v3 .a-impact .copy { display: flex; flex-direction: column; gap: 24px; align-items: center; width: 704px; max-width: 100%; } /* widened with the 18px text so lines wrap like the 16px Figma copy */
+.v3 .a-impact .copy .body { font-size: 18px; line-height: 1.5; }
+.v3 .a-impact .hl { color: var(--highlight); }
+
+.v3 .a-sdg { display: flex; flex-direction: column; gap: 80px; align-items: center; padding: 100px 40px; width: 100%; }
+.v3 .a-sdg .row { display: flex; gap: 8px; align-items: center; width: 1124.23px; max-width: 100%; } /* 5 × 104.95 + 5 × 105.496 + 9 × 8 */
+.v3 .a-sdg .tile { position: relative; flex: 0 1 104.95px; aspect-ratio: 104.95 / 101.276; border-radius: 4px; overflow: hidden; }
+.v3 .a-sdg .tile.w { flex-basis: 105.496px; aspect-ratio: 105.496 / 101.276; }
+.v3 .a-sdg .tile img { position: absolute; left: 0; top: 0.01%; width: 100.01%; height: 103.63%; max-width: none; }
+.v3 .a-sdg .tile.w img { top: -0.24%; height: 104.17%; }
+.v3 .a-sdg h2 { will-change: transform, opacity; text-align: center; color: var(--neutral-50); position: sticky; top: 72px; height: calc(100vh - 72px); margin-top: calc(var(--dome-h, 420px) / 2 - 100vh + 72px + 50px); display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.v3 .a-sdg::after { content: ""; flex: none; height: 75vh; margin-top: -80px; } /* room for the heading to stay centred while the icons scroll off */
+/* The heading's screen overlaps the end of the dome track, so its text rises into the space just under the icons
+   during the last of the spin. Once centred it sticks while the icons scroll away (the ::after spacer = how long it stays). */
+.v3 .a-sdg h2 .say { display: inline-block; -webkit-mask-image: linear-gradient(to right, #000 calc(var(--rev, 1) * 180% - 80%), #0000 calc(var(--rev, 1) * 180%)); mask-image: linear-gradient(to right, #000 calc(var(--rev, 1) * 180% - 80%), #0000 calc(var(--rev, 1) * 180%)); } /* --rev 0→1 fades the text in from the left; the wide soft edge (80% of the line) keeps it gradual */
+@media (prefers-reduced-motion: reduce) { .v3 .a-sdg h2 { position: static; height: auto; margin: 0; } .v3 .a-sdg::after { display: none; } }
+/* SDG dome: icons ride a wide, flat arc spanning the window. While pinned, scrolling slides them along the arc just far enough to show all ten once; then the page glides to the heading. Positions are set in about.html JS. */
+.v3 .a-sdg .track { position: relative; width: calc(100% + 80px); margin: 0 -40px; height: calc(100vh - 72px + 160vh); }
+.v3 .a-sdg .pin { position: sticky; top: 72px; height: calc(100vh - 72px); display: flex; align-items: center; justify-content: center; overflow: hidden; } /* icons sit in the middle of the screen while they spin */
+.v3 .a-sdg .dome { position: relative; width: 100%; height: var(--dome-h, 420px); }
+.v3 .a-sdg .dome::before, .v3 .a-sdg .dome::after { content: ""; position: absolute; top: 0; bottom: 0; width: 24%; z-index: 2; pointer-events: none; }
+.v3 .a-sdg .dome::before { left: 0; background: linear-gradient(to right, #000 12%, #000c 40%, #0000); }
+.v3 .a-sdg .dome::after { right: 0; background: linear-gradient(to left, #000 12%, #000c 40%, #0000); }
+.v3 .a-sdg .wheel { position: absolute; inset: 0; }
+.v3 .a-sdg .wheel .tile { position: absolute; left: 0; top: 0; width: var(--t, 180px); height: auto; aspect-ratio: 105 / 101.276; flex: none; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .v3 .a-sdg .track { height: auto; } .v3 .a-sdg .pin { position: static; height: auto; } }
+
+.v3 .a-team { display: flex; flex-direction: column; gap: 40px; padding: 64px 40px; width: 100%; background: #000; scroll-margin-top: 110px; }
+.v3 .a-team .head { display: flex; flex-direction: column; gap: 12px; color: var(--neutral-50); }
+.v3 .a-team .head h2 { width: 920px; max-width: 100%; }
+.v3 .a-team .head p { width: 777.056px; max-width: 100%; }
+.v3 .a-team .body3 { display: flex; flex-direction: column; gap: 40px; width: 100%; overflow: hidden; }
+.v3 .a-tabs { display: flex; gap: 40px; align-items: flex-start; width: 100%; border-bottom: 1px solid #ffffff33; overflow-x: auto; scrollbar-width: none; }
+.v3 .a-tabs::-webkit-scrollbar { display: none; }
+.v3 .a-tab {
+  display: flex; align-items: center; padding: 20px 0; flex-shrink: 0;
+  font-weight: 600; font-size: 16px; line-height: 1.4; letter-spacing: -0.4px; white-space: nowrap;
+  color: var(--neutral-50); opacity: 0.5; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  transition: opacity .15s ease;
+}
+.v3 .a-tab:hover { opacity: 0.8; }
+.v3 .a-tab.active { opacity: 1; border-bottom-color: var(--primary); }
+.v3 .a-team .row { --team-h: calc(7 * 65.2px + 6 * 8px); display: flex; gap: 80px; align-items: flex-start; width: 100%; }
+.v3 .a-list { flex: 1246 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; color: var(--neutral-50);
+  max-height: var(--team-h); overflow-y: auto; overscroll-behavior-y: auto; /* at the end of the list, the wheel/trackpad carries on scrolling the page */ scrollbar-width: thin; scrollbar-color: #3a3a3a transparent; } /* shows 7 rows (20+25.2+20 each), the rest scroll */
+.v3 .a-list > .a-row { flex-shrink: 0; }
+.v3 .a-row {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; width: 100%;
+  padding: 20px 24px; border-radius: 4px; background: var(--fill3); text-align: left; white-space: nowrap; align-items: center;
+  transition: background-color .15s ease;
+}
+.v3 .a-row:hover, .v3 .a-row.active { background: #222; }
+.v3 .a-row .name { font-weight: 500; font-size: 18px; line-height: 1.4; letter-spacing: -0.27px; }
+.v3 .a-row .name { overflow: hidden; text-overflow: ellipsis; }
+.v3 .a-row .role { flex-shrink: 0; font-weight: 400; font-size: 16px; line-height: 1.4; letter-spacing: -0.4px; opacity: 0.5; }
+.v3 .a-profile { flex: 514 1 0; min-width: 0; height: var(--team-h); /* fixed: short tabs (Finance) leave space under the list instead of squashing the photo */ display: flex; flex-direction: column; gap: 32px; justify-content: center; }
+.v3 .a-profile .photo { flex: 1 0 0; min-height: 1px; border-radius: 4px; background: #484848; }
+.v3 .a-profile .info { display: flex; align-items: flex-start; justify-content: space-between; color: var(--neutral-50); }
+.v3 .a-profile .who { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.v3 .a-profile #v3-pprog { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } /* programs are shortened to fit; ellipsis is a fallback on narrow screens */
+.v3 .a-profile .who .line { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; } /* title always sits under the name */
+.v3 .a-profile .who .line .role { font-weight: 500; opacity: 0.5; }
+.v3 .a-profile .li { width: 24px; height: 24px; flex-shrink: 0; }
+.v3 .a-profile .li img { width: 100%; height: 100%; }
+
+.v3 .a-partners { display: flex; flex-direction: column; gap: 40px; padding: 80px 40px; width: 100%; scroll-margin-top: 110px; }
+.v3 .a-partners .head { display: flex; justify-content: space-between; align-items: flex-start; width: 100%; color: var(--neutral-50); }
+.v3 .a-partners .head h2 { white-space: nowrap; }
+.v3 .partner-grid3 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 8px; aspect-ratio: 1840 / 1018.75; width: 100%; }
+.v3 .partner-grid3 .partner-cell { background: var(--fill3); border: 0; border-radius: 4px; }
+.v3 .partner-grid3 .logo { mix-blend-mode: lighten; } /* logos with baked-in black boxes blend into the cell fill */
+
+/* =====================================================================
+   PROJECTS (170:3147)
+   ===================================================================== */
+.v3 .p-head > .bg .fade { background: linear-gradient(to bottom, #0000001f 59.447%, #00000066 85.686%); }
+.v3 .p-head p { width: 948px; max-width: 100%; }
+.v3 .p-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 20px; row-gap: 64px; padding: 64px 40px; width: 100%; }
+.v3 .p-item { display: flex; flex-direction: column; gap: 24px; align-items: center; align-self: start; }
+.v3 .p-art { position: relative; width: 100%; aspect-ratio: 600.019 / 376.165; border-radius: 4px; overflow: hidden; container-type: inline-size; }
+.v3 .p-art > * { position: absolute; max-width: none; }
+.v3 a.p-art { display: block; transition: opacity .2s ease; }
+.v3 a.p-art:hover { opacity: .9; }
+.v3 .p-art.alara > img:first-child { object-fit: cover; }
+.v3 .p-art > img.full { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.v3 .p-art.skyes { background: linear-gradient(22.08deg, #4b5fec 27.463%, #2b3686 80.333%); }
+.v3 .p-art.unify { background: #fff; }
+.v3 .p-art.unify .word {
+  left: 41.039%; top: 34.559%; width: 34.626%; height: 30.605%;
+  font-family: "Anek Latin", "DM Sans", sans-serif; font-weight: 500; font-variation-settings: "wdth" 100;
+  font-size: 15.949cqw; line-height: normal; letter-spacing: -0.79745cqw; color: #212121; white-space: nowrap;
+} /* 246.24 / 130 / 207.76 × 115.125 at 95.698px in the 600 frame */
+.v3 .p-art.alara .tint { inset: 0; background: #3248094d; }
+.v3 .p-art.renovo { background: #112250; }
+.v3 .p-item .txt { display: flex; flex-direction: column; gap: 20px; width: 100%; padding-right: 20px; color: var(--neutral-50); }
+.v3 .p-item .txt .h3 { color: #fff; }
+
+/* =====================================================================
+   EVENTS (170:3305)
+   ===================================================================== */
+.v3 .e-head > .bg .fade { background: linear-gradient(to bottom, #00000033 30%, #000000b3 70%, #000000cc 100%); } /* a bit darker than Figma (60%) so the title reads */
+.v3 .e-head p { width: 703px; max-width: 100%; }
+.v3 .e-main { display: flex; gap: 80px; align-items: flex-start; padding: 64px 40px; width: 100%; }
+.v3 .e-col { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 40px; }
+.v3 .e-main > .e-col:first-child { flex: 0 0 clamp(252px, 17.5vw, 400px); } /* 252px just fits the "Upcoming Events" heading (251px) */ /* narrower Upcoming column gives Past Events room so each description fits beside its dot */
+.v3 .e-col > h2 { color: #fff; white-space: nowrap; }
+.v3 .e-empty { display: flex; flex-direction: column; gap: 40px; align-items: flex-start; padding: 24px; border-radius: 4px; background: var(--fill3); width: 812px; max-width: 100%; }
+.v3 .e-empty > img { width: 32px; height: 32px; }
+.v3 .e-empty .b { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.v3 .e-empty .msg { display: flex; flex-direction: column; gap: 8px; color: var(--neutral-50); }
+.v3 .e-past { position: relative; display: flex; gap: 32px; align-items: flex-start; width: 100%; }
+.v3 .e-past .dots { width: 12px; flex-shrink: 0; visibility: hidden; } /* spacer only; each month label draws its own dot (below) */
+.v3 .e-past .e-month > .p20 { position: relative; }
+.v3 .e-past .e-month > .p20::before { content: ""; position: absolute; left: -44px; top: 50%; width: 12px; height: 28px; transform: translateY(-50%); background: url(assets/v3/timeline-dot.svg) center / contain no-repeat; } /* dot centred on its month */
+.v3 .e-past .dots img { width: 12px; height: 28px; }
+.v3 .e-past .line { position: absolute; left: 6px; top: 18px; width: 1px; height: 412px; pointer-events: none; } /* Line 20: x 976, y 167 in the section */
+.v3 .e-past .line img { width: 412px; height: 1px; transform-origin: 0 0; transform: translateX(1px) rotate(90deg); }
+.v3 .e-months { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 48px; }
+.v3 .e-month { display: flex; flex-direction: column; gap: 24px; width: 100%; color: var(--neutral-50); }
+.v3 .e-card {
+  display: flex; gap: 20px; align-items: center; justify-content: center; /* 20px (was 32) keeps descriptions to 2 lines at 1440 */
+  padding: 12px; border-radius: 4px; background: var(--fill3); width: 100%; color: var(--neutral-50);
+  transition: background-color .15s ease;
+}
+.v3 .e-card:hover { background: #222; }
+.v3 .e-card > img { width: 100px; height: 100px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
+.v3 .e-card .txt { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 10px; }
+
+/* =====================================================================
+   COMPETITIONS (189:7632)
+   ===================================================================== */
+.v3 .c-head { border-radius: 4px; }
+.v3 .c-head > .bg { border-radius: 4px; }
+.v3 .c-head > .bg img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 39.5%; } /* never stretches; at 1920×600 this shows the same band of the photo as Figma's render of 189:7657 */
+.v3 .c-head > .bg .fade { background: linear-gradient(to bottom, #00000000 10%, #000000a6 60%, #000000d9 100%); } /* darker so the title reads over the photo */
+.v3 .c-head p { width: 948px; max-width: 100%; }
+.v3 .c-head p strong { font-weight: 600; }
+
+.v3 .c-sec { display: flex; flex-direction: column; gap: 40px; padding: 64px 40px; width: 100%; }
+.v3 .c-intro { display: flex; flex-direction: column; gap: 20px; color: var(--neutral-50); }
+.v3 .c-intro h2 { white-space: nowrap; }
+.v3 .c-intro p { width: 454px; max-width: 100%; }
+.v3 .c-row { display: flex; gap: 6.522%; align-items: flex-start; width: 100%; } /* 120 / 1840 */
+.v3 .c-awards { flex: 931 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.v3 .c-award { display: flex; flex-direction: column; padding: 24px; border-radius: 4px; background: var(--fill3); width: 100%; color: var(--neutral-50); text-align: left; transition: background-color .15s ease; }
+.v3 button.c-award:hover { background: #222; }
+.v3 .c-award .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; }
+.v3 .c-award .top .gold { white-space: nowrap; }
+.v3 .c-award .det { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; transition: grid-template-rows .35s ease-in-out, margin-top .35s ease-in-out, opacity .35s ease-in-out; } /* eases open/closed */
+.v3 .c-award .det > * { min-height: 0; overflow: hidden; }
+.v3 .c-award.open .det { grid-template-rows: 1fr; margin-top: 40px; opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .v3 .c-award .det { transition: none; } }
+.v3 .c-credits { display: flex; flex-direction: column; gap: 4px; }
+.v3 .c-credits > div { display: flex; gap: 36px; align-items: flex-start; }
+.v3 .c-credits > div > :first-child { width: 80px; flex-shrink: 0; }
+.v3 .c-photo { flex: 789 1 0; min-width: 0; align-self: stretch; border-radius: 4px; background: #d9d9d9; position: relative; overflow: hidden; }
+
+.v3 .c-nat { display: flex; gap: 6.522%; align-items: flex-start; padding: 64px 40px; width: 100%; }
+.v3 .c-nat .left { flex: 929 1 0; min-width: 0; display: flex; flex-direction: column; gap: 40px; } /* tighter so the photo beside it stays wide enough to show everyone */
+.v3 .c-nat .card { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 24px; border-radius: 4px; background: var(--fill3); color: var(--neutral-50); }
+.v3 .c-nat .card .col { display: flex; flex-direction: column; gap: 32px; }
+.v3 .c-nat .card .gold { white-space: nowrap; }
+.v3 .c-nat .card .title { display: flex; flex-direction: column; gap: 8px; } /* projects sit on one line under "Semi-finalists" */
+.v3 .c-nat .photo { flex: 791 1 0; min-width: 0; align-self: stretch; position: relative; border-radius: 4px; overflow: hidden; } /* matches the left column's height */
+.v3 .c-nat .photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
+
+.v3 .c-prev { display: flex; flex-direction: column; gap: 24px; padding: 64px 40px; width: 100%; border-top: 1px solid #ffffff33; }
+.v3 .c-prev > .h3 { color: var(--neutral-50); }
+.v3 .c-years { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+.v3 .c-year { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 24px; border-radius: 4px; background: var(--fill3); color: var(--neutral-50); }
+.v3 .c-year .c-credits { gap: 12px; }
+.v3 .c-year .p20 { color: #ffe66d; white-space: nowrap; align-self: center; }
+
+/* ---------- Narrower desktops ---------- */
+@media (max-width: 1500px) {
+  .v3 .c-credits > div > :last-child { white-space: normal; }
+}
+.v3 .h-video > .audio-toggle { z-index: 2; } /* stays above the placeholder note */
