@@ -71,8 +71,12 @@ body { background: #000; }
 .v3-finput input { flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; letter-spacing: inherit; color: var(--surface-a0); }
 .v3-finput input::placeholder { color: var(--neutral-400); }
 .v3-finput button, .v3-finput img { width: 24px; height: 24px; flex-shrink: 0; }
+.v3-finput button { border-radius: 4px; background: #0003; transition: background-color .15s ease; } /* grey box behind the arrow (was baked into the SVG) */
+.v3-finput:focus-within button { background: #00000059; } /* a bit darker while the visitor is typing */
 .v3-finput button:disabled { opacity: 0.5; cursor: progress; }
-.v3-fmsg { min-height: 1.4em; font-size: 14px; line-height: 1.4; color: var(--neutral-300); }
+.v3-fmsg { min-height: 1.4em; font-size: 14px; line-height: 1.4; color: var(--neutral-300); opacity: 0; transition: opacity .3s ease; }
+.v3-fmsg.show { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .v3-fmsg { transition: none; } }
 .v3-fmsg:empty { display: none; }
 .v3-fmsg[data-state="ok"] { color: var(--brand-yellow); }
 .v3-fmsg[data-state="error"] { color: #ff8a70; }

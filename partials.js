@@ -72,7 +72,21 @@
   const MC = { url: "https://mc.us8.list-manage.com/subscribe/post-json", u: "bba7d7f90c27e568d9d02aba8", id: "c03472e729" };
   const form = document.querySelector(".v3-fnews");
   const input = form.querySelector("input"), button = form.querySelector("button"), msg = form.querySelector(".v3-fmsg");
-  const say = (text, kind) => { msg.textContent = text; msg.dataset.state = kind || ""; };
+  // Messages fade in; results (ok/error) fade out again so they're on screen for 3s in total.
+  // "Subscribing…" (no kind) stays until Mailchimp answers.
+  const FADE = 300, SHOWN = 3000;
+  let hideTimer = 0, clearTimer = 0;
+  const say = (text, kind) => {
+    clearTimeout(hideTimer); clearTimeout(clearTimer);
+    const wasShown = msg.classList.contains("show");
+    msg.textContent = text; msg.dataset.state = kind || "";
+    if (!wasShown) { msg.classList.remove("show"); void msg.offsetWidth; } // restart the fade-in from 0
+    msg.classList.add("show");
+    if (kind) hideTimer = setTimeout(() => {
+      msg.classList.remove("show");
+      clearTimer = setTimeout(() => { msg.textContent = ""; msg.dataset.state = ""; }, FADE);
+    }, SHOWN - FADE);
+  };
   const jsonp = params => new Promise((resolve, reject) => {
     const cb = "mcCb" + Date.now() + Math.floor(Math.random() * 1e6), s = document.createElement("script");
     const done = () => { delete window[cb]; s.remove(); clearTimeout(t); };
@@ -91,7 +105,7 @@
       // b_<u>_<id> is Mailchimp's bot trap: it must be sent empty
       const r = await jsonp({ EMAIL: email, [`b_${MC.u}_${MC.id}`]: "" });
       if (r.result === "success") { say("You're subscribed! Thanks for joining.", "ok"); input.value = ""; }
-      else if (/already subscribed/i.test(r.msg || "")) say("You're already subscribed.", "ok");
+      else if (/already subscribed/i.test(r.msg || "")) say("You're already subscribed.", "error"); // Mailchimp rejects repeats; nothing changes on the list
       else {
         const text = new DOMParser().parseFromString(r.msg || "", "text/html").body.textContent.replace(/^\d+ - /, "").trim();
         say(text || "Something went wrong. Please try again.", "error");
