@@ -6,9 +6,6 @@ html[data-theme="light"] .v3 .h-hero > .bg .fade { background: linear-gradient(t
 /* "View our Projects" outline button: the white arrow would vanish on the light button */
 html[data-theme="light"] .v3 .h-hero .btn3-outline img.arrow[src$="arrow-light.svg"] { content: url(../assets/v3/arrow-dark.svg); }
 
-/* "[in progress]" note above the headline: light mode is still being refined */
-html[data-theme="light"] .v3 .h-hero .copy .h-wip { display: block; width: auto; margin-bottom: -24px; font-size: 14px; line-height: 20px; letter-spacing: .02em; color: var(--neutral-500); }
-
 /* ---------- Gallery ---------- */
 /* Letterbox colour behind the video before its poster paints */
 html[data-theme="light"] .v3 .h-video { background: var(--fill3); }

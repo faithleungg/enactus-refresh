@@ -118,7 +118,7 @@ body { background: var(--page-bg); }
 .v3 .h-hero > *:not(.bg) { position: relative; }
 .v3 .h-hero .copy { display: flex; flex-direction: column; gap: 40px; align-items: center; width: 100%; text-align: center; color: var(--neutral-50); }
 .v3 .h-hero .copy p { width: 808px; max-width: 100%; }
-.v3 .h-hero .copy .h-wip { display: none; } /* light-mode-only "[in progress]" note: shown by light/home.css */
+.v3 .h-hero .copy .h-wip { width: auto; margin-bottom: -24px; font-size: 14px; line-height: 20px; letter-spacing: .02em; color: var(--neutral-400); } /* "[site in progress]" note above the headline, both themes */
 .v3 .h-hero .ctas { display: flex; gap: 8px; align-items: flex-start; }
 
 .v3 .h-gallery { display: flex; gap: 8px; align-items: center; padding: 64px 40px; width: 100%; }
