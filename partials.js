@@ -66,6 +66,11 @@
   document.getElementById("nav-slot").outerHTML = nav3;
   document.getElementById("footer-slot").outerHTML = footer3;
 
+  // Footer email icon: still opens the mailto: link, and also copies the address to the clipboard
+  document.querySelector('.v3-fsocials a[href^="mailto:"]').addEventListener("click", e => {
+    navigator.clipboard?.writeText(e.currentTarget.href.slice(7)).catch(() => {});
+  });
+
   // Newsletter: subscribes straight to the Enactus SFU Mailchimp audience (same list as
   // https://mailchi.mp/962e35d5baa4/enactus-sfu-mailchimp-sign-up). Uses Mailchimp's public
   // signup endpoint over JSONP, so the visitor stays on the page and no API key is needed.
