@@ -170,12 +170,21 @@
       const N = items.length;
       // The strip: tick i sits 24 px apart; every 4th is tall; every 32nd (24, 56) is the white marker.
       // One transition scrolls exactly 32 ticks (768 px), so the strip is a repeating pattern and loops with no jump.
-      const STEP = 768, TICKS = 81; // 49 visible ticks + 32 to scroll through
-      const tick = (i, layer) => { const d = document.createElement("i"); d.className = "mm-t" + (i % 4 ? "" : " tall"); d.style.setProperty("--i", i); layer.appendChild(d); };
-      const mks = [];
-      for (let i = 0; i < TICKS; i++) {
-        if (i % 32 === 24) { const m = document.createElement("i"); m.className = "mm-mk"; m.style.setProperty("--i", i); mksEl.appendChild(m); mks.push(m); continue; }
-        tick(i, ticks);
+      // Tick 24 sits at the box's centre; the strip reaches both edges of the box, so the tick range is rebuilt
+      // from the box width (plus the 32 ticks a transition scrolls through) whenever the box resizes.
+      const STEP = 768;
+      const mod = (a, b) => ((a % b) + b) % b;
+      let mks = [], built = "";
+      function build(halfTicks) {
+        const lo = 24 - halfTicks, hi = 24 + 32 + halfTicks, key = lo + ":" + hi;
+        if (key === built) return;
+        built = key; ticks.textContent = ""; mksEl.textContent = ""; mks = [];
+        for (let i = lo; i <= hi; i++) {
+          const d = document.createElement("i");
+          d.style.setProperty("--i", i);
+          if (mod(i, 32) === 24) { d.className = "mm-mk"; mksEl.appendChild(d); mks.push(d); }
+          else { d.className = "mm-t" + (mod(i, 4) ? "" : " tall"); ticks.appendChild(d); }
+        }
       }
 
       // Timing (seconds). One metric every PERIOD; a transition starts HOLD0 s into the first one.
@@ -199,7 +208,8 @@
 
       const reduce = matchMedia("(prefers-reduced-motion: reduce)");
       let T = 0, last = 0, raf = 0, visible = false;
-      const uPx = () => ruler.getBoundingClientRect().width / 1156;
+      const stage = box.querySelector(".mm-stage");
+      const uPx = () => { const r = stage.getBoundingClientRect(); return Math.min(r.width / 1328, r.height / 845); };
       let u = 1;
 
       function render() {
@@ -239,7 +249,7 @@
       }
       function start() { if (raf || !visible || document.hidden) return; last = performance.now(); raf = requestAnimationFrame(frame); }
       function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
-      const measure = () => { u = uPx(); render(); };
+      const measure = () => { u = uPx(); if (u > 0) build(Math.ceil(ruler.getBoundingClientRect().width / 2 / (24 * u)) + 1); render(); };
       new ResizeObserver(measure).observe(box);
       new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; visible ? start() : stop(); }).observe(box);
       document.addEventListener("visibilitychange", () => { document.hidden ? stop() : start(); });

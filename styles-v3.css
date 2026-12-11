@@ -141,12 +141,12 @@ body { background: var(--page-bg); }
 .v3 .h-metrics .mm-num, .v3 .h-metrics .mm-lab { position: absolute; left: 0; right: 0; margin: 0; text-align: center; white-space: nowrap; line-height: 1; }
 .v3 .h-metrics .mm-num { top: 46.7%; transform: translateY(-.49em); font-size: calc(205 * var(--u)); font-weight: 600; color: #fff; }
 .v3 .h-metrics .mm-lab { top: calc(46.7% + 154.5 * var(--u)); transform: translateY(-.49em); font-size: calc(40 * var(--u)); font-weight: 500; color: #ff8a50; }
-.v3 .h-metrics .mm-ruler { position: absolute; left: 50%; bottom: calc(66 * var(--u)); width: calc(1156 * var(--u)); height: calc(58 * var(--u)); transform: translateX(-50%); overflow: hidden; }
+.v3 .h-metrics .mm-ruler { position: absolute; left: 0; right: 0; bottom: calc(66 * var(--u)); height: calc(44 * var(--u)); overflow: hidden; } /* spans the whole box; JS adds as many ticks as the width needs */
 .v3 .h-metrics .mm-track, .v3 .h-metrics .mm-ticks, .v3 .h-metrics .mm-mks { position: absolute; inset: 0; }
-.v3 .h-metrics .mm-t { position: absolute; bottom: 0; left: calc(var(--i) * 24 * var(--u)); width: max(1px, calc(2 * var(--u))); height: calc(28 * var(--u)); background: #8b8b8b; transform: scaleX(var(--sx, 1)); }
+.v3 .h-metrics .mm-t { position: absolute; bottom: 0; left: calc(50% + ((var(--i) - 24) * 24 - 1) * var(--u)); width: max(1px, calc(2 * var(--u))); height: calc(21 * var(--u)); background: #8b8b8b; transform: scaleX(var(--sx, 1)); }
 .v3 .h-metrics .mm-t.tall { height: 100%; }
 /* no will-change on the ruler: it is small and cheap to repaint, and a promoted layer dropped tiles of the 1px ticks in testing */
-.v3 .h-metrics .mm-mk { position: absolute; bottom: 0; left: calc((var(--i) * 24 - 2) * var(--u)); width: calc(6 * var(--u)); height: 100%; background: #fcfdfc; }
+.v3 .h-metrics .mm-mk { position: absolute; bottom: 0; left: calc(50% + ((var(--i) - 24) * 24 - 3) * var(--u)); width: calc(6 * var(--u)); height: 100%; background: #fcfdfc; }
 /* placeholder notes over content that is still coming */
 .v3 .ph-note { font-size: 14px; line-height: 1.4; font-style: italic; color: var(--neutral-50); opacity: .7; text-align: center; }
 .v3 .h-values .list { flex: 890 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
