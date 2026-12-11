@@ -1,0 +1,9 @@
+/* Light theme — projects.html only. Every rule must be scoped under html[data-theme="light"]. Loaded after styles-v3.css. */
+
+/* Text, page bg, header and footer already flip through the shared tokens:
+   .p-item .txt → --neutral-50 (#0a0a0a), .h3 → --text-strong (#0a0a0a), the .p-head photo header keeps its dark tokens.
+   The .p-art cards are artwork (brand colours, photos, logos) and stay as they are. */
+
+/* Unify card: its #fff artwork fill disappears into the white page. A hairline ring (inset, so the layout does not move)
+   gives it the same edge the other cards get from their colour. The children sit in the middle, so they never cover it. */
+html[data-theme="light"] .v3 .p-art.unify { box-shadow: inset 0 0 0 1px var(--border-soft); }

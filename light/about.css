@@ -1,0 +1,30 @@
+/* Light theme — about.html only. Every rule must be scoped under html[data-theme="light"]. Loaded after styles-v3.css. */
+
+/* ---------- Header (.a-head) ----------
+   .a-head is a .v3-head: tokens keep their dark values there and the photo fade stays as is. Nothing to change. */
+
+/* ---------- SDG dome ---------- */
+/* The left/right edge fades blend the spinning icons into the page, so they follow the page bg (white). */
+html[data-theme="light"] .v3 .a-sdg .dome::before { background: linear-gradient(to right, var(--overlay-to-bg) 12%, #fffc 40%, #fff0); }
+html[data-theme="light"] .v3 .a-sdg .dome::after { background: linear-gradient(to left, var(--overlay-to-bg) 12%, #fffc 40%, #fff0); }
+/* The heading's reveal overlay must match the page bg, or a black block would slide across the white page. */
+html[data-theme="light"] .v3 .a-sdg h2 .say::after { background: linear-gradient(to right, #fff0 0%, var(--overlay-to-bg) 44.44%, var(--overlay-to-bg) 100%); }
+
+/* ---------- Team ---------- */
+/* Muted text: 50% of near-black on white/light grey is only ~3.6:1, so it is raised to 60% (>= 4.9:1). */
+html[data-theme="light"] .v3 .a-tab { opacity: 0.6; }
+html[data-theme="light"] .v3 .a-tab:hover { opacity: 0.85; }
+html[data-theme="light"] .v3 .a-tab.active { opacity: 1; }
+html[data-theme="light"] .v3 .a-row .role { opacity: 0.6; }
+html[data-theme="light"] .v3 .a-profile .who .line .role,
+html[data-theme="light"] .v3 .a-profile #v3-pprog { opacity: 0.6; }
+/* Photo placeholder: dark #484848 sits a step above the black page; the light inverse sits a step below white. */
+html[data-theme="light"] .v3 .a-profile .photo { background: #c8c8c8; }
+/* LinkedIn icon is #CACACA (1.6:1 on white): dark copy. */
+html[data-theme="light"] .v3 .a-profile .li img[src$="linkedin.svg"] { content: url(../assets/v3/light/linkedin.svg); }
+
+/* ---------- Partners ---------- */
+/* The logos are monochrome white PNGs (some with baked-in black boxes) blended with `lighten` onto the dark cells.
+   In light mode they are inverted (white -> #0a0a0a, black box -> near-white) and blended with `darken`,
+   so the box melts into the light cell and the logo reads dark. */
+html[data-theme="light"] .v3 .partner-grid3 .logo { filter: invert(0.96); mix-blend-mode: darken; }

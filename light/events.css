@@ -1,0 +1,13 @@
+/* Light theme — events.html only. Every rule must be scoped under html[data-theme="light"]. Loaded after styles-v3.css. */
+
+/* Most of this page already flips through the shared tokens:
+   .e-col h2 (--text-strong), .e-empty / .e-card (--fill3, hover --fill-hover),
+   .e-empty .msg / .e-month / .e-card text (--neutral-50, .op-80 gives ~#3b3b3b).
+   .e-head is a .v3-head, so its photo, overlay and white text stay as in dark.
+   The timeline line and dots (#737373) are a mid-grey that reads on both
+   backgrounds (4.8:1 on white, 4.6:1 on black), so they are kept as they are. */
+
+/* Upcoming Events empty state: calendar icon is white at 30% opacity, invisible on --fill3.
+   Dark copy (#0a0a0a fill, group opacity 0.4 instead of 0.3) gives the same visual weight
+   as the dark icon: 2.7:1 on --fill3 in both themes. Decorative (alt=""). */
+html[data-theme="light"] .v3 .e-empty > img[src$="calendar.svg"] { content: url(../assets/v3/light/calendar.svg); }
