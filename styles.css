@@ -14,7 +14,7 @@
   --gray-400: #99a1af;
   --primary: #dc5939;
   --surface-a0: #121212;
-  --footer-head: #ffe39c;
+  --footer-head: var(--brand-yellow); /* same yellow as the "Enactus SFU" wordmark */
   --brand-yellow: #ffd156;
   --highlight: #ffb444;
   --line-50: #ffffff80;
@@ -109,7 +109,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .footer-logo img { grid-area: 1 / 1; width: 100%; height: 100%; }
 .footer-wordmark {
   font-weight: 700; font-size: 52.499px; line-height: 1.1; letter-spacing: -1.3125px; white-space: nowrap;
-  color: var(--brand-yellow); text-shadow: 0 0 5.469px #ffc22080;
+  color: var(--brand-yellow);
 }
 .footer-blurb { font-weight: 500; font-size: 16px; line-height: 1.4; letter-spacing: -0.3px; color: var(--neutral-300); }
 .footer-social-block { display: flex; flex-direction: column; gap: 20px; width: 421px; max-width: 100%; }

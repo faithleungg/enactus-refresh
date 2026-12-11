@@ -12,12 +12,12 @@
   const nav = `
   <header class="top-nav" data-view-hide="3">
     <a class="nav-logo" href="index.html" aria-label="Enactus SFU home">
-      <img src="assets/nav-logo-a.svg" alt=""><img src="assets/nav-logo-b.svg" alt="">
+      <img decoding="async" src="assets/nav-logo-a.svg" alt=""><img decoding="async" src="assets/nav-logo-b.svg" alt="">
     </a>
     <nav class="nav-links">
       ${links.map(([k, l, h]) => `<a href="${h}"${k === page ? ' class="active" aria-current="page"' : ""}>${l}</a>`).join("")}
     </nav>
-    <button class="nav-theme" aria-label="Toggle light/dark mode"><img src="assets/sun.svg" alt=""></button>
+    <button class="nav-theme" aria-label="Toggle light/dark mode"><img loading="lazy" decoding="async" src="assets/sun.svg" alt=""></button>
   </header>`;
 
   const col = (title, items) => `
@@ -34,16 +34,16 @@
     <div class="footer-left">
       <div class="footer-brand-block">
         <div class="footer-brand">
-          <div class="footer-logo"><img src="assets/foot-logo-a.svg" alt=""><img src="assets/foot-logo-b.svg" alt=""></div>
+          <div class="footer-logo"><img loading="lazy" decoding="async" src="assets/foot-logo-a.svg" alt=""><img loading="lazy" decoding="async" src="assets/foot-logo-b.svg" alt=""></div>
           <p class="footer-wordmark">Enactus SFU</p>
         </div>
         <p class="footer-blurb">Enactus is a social entrepreneurship organization that focuses on creating projects that impact with a focus of sustainability, economic empowerment, and growth.</p>
       </div>
       <div class="footer-social-block">
         <div class="footer-socials">
-          <a href="#" aria-label="Instagram"><img src="assets/social-ig.svg" alt=""></a>
-          <a href="#" aria-label="LinkedIn"><img src="assets/social-li.svg" alt=""></a>
-          <a href="mailto:president@enactussfu.com" aria-label="Email"><img src="assets/social-mail.svg" alt=""></a>
+          <a href="#" aria-label="Instagram"><img loading="lazy" decoding="async" src="assets/social-ig.svg" alt=""></a>
+          <a href="#" aria-label="LinkedIn"><img loading="lazy" decoding="async" src="assets/social-li.svg" alt=""></a>
+          <a href="mailto:president@enactussfu.com" aria-label="Email"><img loading="lazy" decoding="async" src="assets/social-mail.svg" alt=""></a>
         </div>
         <a class="footer-land" href="#">Land Acknowledgment</a>
       </div>
@@ -68,12 +68,12 @@
   const nav3 = `
   <header class="v3-nav" data-view-only="3">
     <a class="v3-nav-logo" href="index.html" aria-label="Enactus SFU home">
-      <img src="assets/v3/nav-logo-a.svg" alt=""><img src="assets/v3/nav-logo-b.svg" alt="">
+      <img decoding="async" src="assets/v3/nav-logo-a.svg" alt=""><img decoding="async" src="assets/v3/nav-logo-b.svg" alt="">
     </a>
     <nav class="v3-nav-links">
       ${links.map(([k, l, h]) => `<a href="${h}"${k === page ? ' class="active" aria-current="page"' : ""}>${l}</a>`).join("")}
     </nav>
-    <button class="v3-nav-theme" aria-label="Toggle light/dark mode"><img src="assets/v3/sun.svg" alt=""></button>
+    <button class="v3-nav-theme" aria-label="Toggle light/dark mode"><img loading="lazy" decoding="async" src="assets/v3/sun.svg" alt=""></button>
   </header>`;
 
   const col3 = (title, items) => `
@@ -88,7 +88,7 @@
       <div class="v3-ftop">
         <div class="v3-fbrand-block">
           <div class="v3-fbrand">
-            <div class="v3-flogo"><img src="assets/v3/foot-logo-a.svg" alt=""><img src="assets/v3/foot-logo-b.svg" alt=""></div>
+            <div class="v3-flogo"><img loading="lazy" decoding="async" src="assets/v3/foot-logo-a.svg" alt=""><img loading="lazy" decoding="async" src="assets/v3/foot-logo-b.svg" alt=""></div>
             <p class="v3-fwordmark">Enactus SFU</p>
           </div>
           <p class="v3-fblurb">Enactus is a social entrepreneurship organization that focuses on creating projects that impact with a focus of sustainability, economic empowerment, and growth.</p>
@@ -97,15 +97,15 @@
           <label class="v3-fhead" for="v3-email">Subscribe to Our Newsletter</label>
           <div class="v3-finput">
             <input id="v3-email" type="email" placeholder="Your email address">
-            <button type="submit" aria-label="Subscribe"><img src="assets/v3/news-arrow.svg" alt=""></button>
+            <button type="submit" aria-label="Subscribe"><img loading="lazy" decoding="async" src="assets/v3/news-arrow.svg" alt=""></button>
           </div>
         </form>
       </div>
       <div class="v3-fsocial">
         <div class="v3-fsocials">
-          <a href="#" aria-label="Instagram"><img src="assets/v3/social-ig.svg" alt=""></a>
-          <a href="#" aria-label="LinkedIn"><img src="assets/v3/social-li.svg" alt=""></a>
-          <a href="mailto:president@enactussfu.com" aria-label="Email"><img src="assets/v3/social-mail.svg" alt=""></a>
+          <a href="#" aria-label="Instagram"><img loading="lazy" decoding="async" src="assets/v3/social-ig.svg" alt=""></a>
+          <a href="#" aria-label="LinkedIn"><img loading="lazy" decoding="async" src="assets/v3/social-li.svg" alt=""></a>
+          <a href="mailto:president@enactussfu.com" aria-label="Email"><img loading="lazy" decoding="async" src="assets/v3/social-mail.svg" alt=""></a>
         </div>
         <a class="v3-fland" href="#">Land Acknowledgment</a>
       </div>
