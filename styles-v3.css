@@ -1,9 +1,8 @@
-:root { --fill3: #131313; } /* View 3 container + footer fill (was #0a0a0a; lifted so cards read against the black page) */
 /* Enactus SFU — View 3 (Figma section 170:2408)
    Values mirror the Figma auto layout 1:1 at the 1920px frame width (1840px content).
    Fixed Figma widths become flex ratios / max-widths so the layout still holds at 1280–1440. */
 
-html[data-view="3"] body { background: #000; }
+body { background: #000; }
 
 /* ---------- Type ---------- */
 .v3 .h1 { font-weight: 700; font-size: 40px; line-height: 1.4; letter-spacing: -1px; }
@@ -176,7 +175,7 @@ html[data-view="3"] body { background: #000; }
 @media (prefers-reduced-motion: reduce) { .v3 .a-impact { height: auto; } .v3 .a-impact > .stick { position: static; height: auto; } }
 .v3 .a-impact .copy { display: flex; flex-direction: column; gap: 24px; align-items: center; width: 704px; max-width: 100%; } /* widened with the 18px text so lines wrap like the 16px Figma copy */
 .v3 .a-impact .copy .body { font-size: 18px; line-height: 1.5; }
-.v3 .a-impact .hl { color: var(--highlight); }
+.v3 .a-impact .hl { color: var(--brand-yellow); }
 
 .v3 .a-sdg { display: flex; flex-direction: column; gap: 80px; align-items: center; padding: 100px 40px; width: 100%; }
 .v3 .a-sdg .row { display: flex; gap: 8px; align-items: center; width: 1124.23px; max-width: 100%; } /* 5 × 104.95 + 5 × 105.496 + 9 × 8 */

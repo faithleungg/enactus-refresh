@@ -9,25 +9,12 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Anek+Latin:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="styles-v3.css">
-  <script>document.documentElement.dataset.view = localStorage.getItem("enactus-view") || "1";</script>
 </head>
 <body data-page="projects">
   <div id="nav-slot"></div>
 
-  <main data-view-hide="3">
-    <!-- Header (170:3172) -->
-    <section class="page-header projects-header photo-bg">
-      <div class="bg" aria-hidden="true"><div class="img-wrap"><img loading="lazy" decoding="async" src="assets/hero-bg.jpg" alt=""></div><div class="fade"></div></div>
-      <h1 class="t-display">Projects</h1>
-      <p class="t-lead op-80 fixed-w">The initiatives we’ve been working on.</p>
-    </section>
-
-    <!-- Project list (170:3175) -->
-    <section class="projects-list" id="list"></section>
-  </main>
-
   <!-- ===== View 3 — Projects (170:3147) ===== -->
-  <main class="v3" data-view-only="3">
+  <main class="v3">
     <section class="v3-head p-head">
       <div class="bg" aria-hidden="true"><img fetchpriority="high" decoding="async" src="assets/v3/projects-hero.jpg" alt=""><div class="fade"></div></div>
       <h1 class="h1">Projects</h1>
@@ -95,24 +82,5 @@
 
   <div id="footer-slot"></div>
   <script src="partials.js"></script>
-  <script>
-    const projects = [
-      ["Skyes", "Empowering youth across South and Southeast Asia to become change makers in their communities. Through experiential learning and mentorship, students gain the skills and confidence to transform their ideas into impact.", "Led by project managers, Akshaj Shrestha & Avneet Khangura."],
-      ["Unify", "Unify is a digital platform that helps newcomers to Canada feel at home faster by combining trusted information, community connection, and personalized guidance in one place. Through practical lessons, an AI companion, and local events, Unify turns the challenges of settling in Canada into a clear, confident, and connected journey.", "Led by project manager, Siya Madaan."],
-      ["Second Savour", "Second Savour reduces food waste by upcycling discarded citrus peels into delicious candied treats. Founded by SFU students in Burnaby, BC, it transforms produce that would otherwise be thrown away into a sweet, sustainable snack — leaving no part of the fruit behind.", "Led by project managers Arianna Ha & Justin Cheung."],
-      ["NextSpark", "NextSpark is a hands-on STEM education program that provides interactive kits and engaging workshops to help students learn science, technology and engineering through real-world applications. By combining fun, discovery-based learning with structured support, NextSpark empowers students to build STEM skills and confidence in an accessible and exciting way.", "Led by project managers Ryan Liang & Joaquin Ofreneo"],
-      ["Alara", "Meet Alara, an eco-friendly bioplastic born from Earth’s waters, designed for Earth’s future. Alara is leveraging Earth’s natural resources to create a 100% biodegradable bioplastic to tackle the plastic pollution crisis, pushing the economy towards a more sustainable future.", "Led by project managers Ruchi Sharma & Joshua Li."],
-      ["Renovo", "Meet Alara, an eco-friendly bioplastic born from Earth’s waters, designed for Earth’s future. Alara is leveraging Earth’s natural resources to create a 100% biodegradable bioplastic to tackle the plastic pollution crisis, pushing the economy towards a more sustainable future.", "Led by project managers Ruchi Sharma & Joshua Li."],
-    ];
-    document.getElementById("list").innerHTML = projects.map(([name, desc, lead]) => `
-      <article class="project-item">
-        <div class="ph" role="img" aria-label="${name} photo placeholder"></div>
-        <div class="txt">
-          <h2 class="t-h1">${name}</h2>
-          <p class="t-body">${desc}</p>
-          <p class="t-body">${lead}</p>
-        </div>
-      </article>`).join("");
-  </script>
 </body>
 </html>

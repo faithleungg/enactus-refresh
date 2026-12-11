@@ -9,91 +9,12 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Anek+Latin:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="styles-v3.css">
-  <script>document.documentElement.dataset.view = localStorage.getItem("enactus-view") || "1";</script>
 </head>
 <body data-page="about">
   <div id="nav-slot"></div>
 
-  <main data-view-hide="3">
-    <!-- Header (170:2816) -->
-    <section class="page-header about-header photo-bg">
-      <div class="bg" aria-hidden="true"><div class="img-wrap"><img loading="lazy" decoding="async" src="assets/hero-bg.jpg" alt=""></div><div class="fade"></div></div>
-      <h1 class="t-display">About Enactus SFU</h1>
-      <p class="t-lead op-80 fixed-w">Welcome to the journey of Enactus SFU, where innovation, passion, and excellence have been our guiding principles for 32 years. Enactus is a global organization that uses entrepreneurial action as a catalyst for progress, taking the concepts of social entrepreneurship and the triple bottom-line to heart.</p>
-    </section>
-
-    <!-- Photos (170:2819) -->
-    <section class="about-photos">
-      <div class="ph" style="aspect-ratio:577/800"><img loading="lazy" decoding="async" src="assets/about-1.jpg" alt="" style="left:-53.9%;top:-0.01%;width:207.97%;height:100.01%"></div>
-      <div class="ph" style="aspect-ratio:600/832"><img loading="lazy" decoding="async" src="assets/about-2.jpg" alt="" style="left:-79.75%;top:-1.8%;width:211.72%;height:101.8%"></div>
-      <div class="ph" style="aspect-ratio:577/800"><img loading="lazy" decoding="async" src="assets/about-3.jpg" alt="" style="left:-115.2%;top:-16.87%;width:290.37%;height:139.54%"></div>
-    </section>
-
-    <!-- Our Impact (170:2823) -->
-    <section class="about-impact">
-      <h2 class="t-h1">Our Impact</h2>
-      <div class="copy t-lead op-80">
-        <p>We tackle community issues by turning challenges into opportunities to innovate. We empower students to develop skills, take initiative, and become future leaders. Over the past 8 years, our team has dedicated over <span class="hl">115,000</span> volunteer hours, impacting the lives of <span class="hl">8,600+</span> individuals.</p>
-        <p>As one of the largest student organizations at the Beedie School of Business, we hold a strong legacy of competitive excellence - consistently placing at Enactus Canada’s Regional and National Expositions, including multiple podium finishes in recent years.</p>
-      </div>
-    </section>
-
-    <!-- SDGs (170:2828) -->
-    <section class="about-sdg">
-      <img loading="lazy" decoding="async" src="assets/sdg.png" alt="UN Sustainable Development Goals our projects address">
-      <h2 class="t-h1">This year, our projects aim to address 15<br>United Nations Sustainable Development Goals.</h2>
-    </section>
-
-    <!-- Team — View 1 (170:2831) -->
-    <section class="about-team" data-view-only="1">
-      <div class="head">
-        <h2 class="t-h1">Meet the faces behind Enactus SFU.</h2>
-        <p class="t-lead">Our team brings together SFU students across business, science, communications, design, engineering, and blahblahblah.</p>
-      </div>
-      <div class="row">
-        <div class="team-tiles">
-          <div class="team-tile"><div class="ic"><img loading="lazy" decoding="async" src="assets/ic-crown.svg" alt=""></div><p class="t-lead">Presidential</p></div>
-          <div class="team-tile"><div class="ic"><img loading="lazy" decoding="async" src="assets/ic-email.svg" alt=""></div><p class="t-lead">External</p></div>
-          <div class="team-tile"><div class="ic"><img loading="lazy" decoding="async" src="assets/ic-user.svg" alt=""></div><p class="t-lead">Internal</p></div>
-          <div class="team-tile"><div class="ic money"><img loading="lazy" decoding="async" src="assets/ic-money.svg" alt=""></div><p class="t-lead">Finance</p></div>
-          <div class="team-tile"><div class="ic"><img loading="lazy" decoding="async" src="assets/ic-calendar.svg" alt=""></div><p class="t-lead">Events</p></div>
-          <div class="team-tile"><div class="ic"><img loading="lazy" decoding="async" src="assets/ic-camera.svg" alt=""></div><p class="t-lead">Marketing</p></div>
-          <div class="team-tile"><div class="ic"><img loading="lazy" decoding="async" src="assets/team-skyes.png" alt="" style="left:-8.45%;top:-6.06%;width:113.49%;height:119.02%"></div><p class="t-lead">Skyes</p></div>
-          <div class="team-tile"><div class="ic"><img loading="lazy" decoding="async" src="assets/team-unify.svg" alt=""></div><p class="t-lead">Unify</p></div>
-          <div class="team-tile"><div class="ic"><img loading="lazy" decoding="async" class="cover" src="assets/team-nextspark.png" alt=""></div><p class="t-lead">NextSpark</p></div>
-          <div class="team-tile"><div class="ic"><img loading="lazy" decoding="async" src="assets/team-alara.png" alt="" style="left:-12.48%;top:20.7%;width:124.73%;height:70.16%"></div><p class="t-lead">Alara</p></div>
-          <div class="team-tile"><div class="ic"><img loading="lazy" decoding="async" src="assets/team-secondsavour.png" alt="" style="left:-4.54%;top:11.61%;width:108.47%;height:75.07%"></div><p class="t-lead">Second Savour</p></div>
-          <div class="team-tile"><div class="ic"><img loading="lazy" decoding="async" src="assets/team-renovo.png" alt="" style="left:16.77%;top:-0.7%;width:65.91%;height:98.87%"></div><p class="t-lead">Renovo</p></div>
-        </div>
-        <div class="team-people" id="people"></div>
-      </div>
-    </section>
-
-    <!-- Team — View 2 (176:4887): tabbed team filter + 4-column member cards -->
-    <section class="about-team team-v2" data-view-only="2">
-      <div class="head">
-        <h2 class="t-h1">Meet the faces behind Enactus SFU.</h2>
-        <p class="t-lead">Our team brings together SFU students across business, science, communications, design, engineering, and blahblahblah.</p>
-      </div>
-      <div class="team-v2-body">
-        <div class="team-tabs" id="team-tabs" role="tablist"></div>
-        <div class="member-grid" id="member-grid"></div>
-      </div>
-      <button class="tabs-next" id="tabs-next" aria-label="More teams"><img loading="lazy" decoding="async" src="assets/chevron-right.svg" alt=""></button>
-    </section>
-
-    <!-- Partners (170:2910) -->
-    <section class="about-partners" id="partners">
-      <div class="head">
-        <h2 class="t-h1">Our Partners</h2>
-        <a class="btn btn-primary light-text t-btn" href="mailto:president@enactussfu.com">Partner With Us</a>
-      </div>
-      <div class="partner-grid" id="partner-grid"></div>
-    </section>
-  </main>
-
   <!-- ===== View 3 — About (189:8061) ===== -->
-  <main class="v3" data-view-only="3">
+  <main class="v3">
     <section class="v3-head a-head">
       <div class="bg" aria-hidden="true"><img fetchpriority="high" decoding="async" class="crop" src="assets/v3/about-hero.jpg" alt=""><div class="fade"></div></div>
       <h1 class="h1">About Enactus SFU</h1>
@@ -159,7 +80,7 @@
       </div>
     </section>
 
-    <section class="a-partners" id="partners-v3">
+    <section class="a-partners" id="partners">
       <div class="head">
         <h2 class="h2">Our Partners</h2>
         <a class="btn3 btn3-primary t-light" href="mailto:president@enactussfu.com">Partner With Us</a>
@@ -195,47 +116,12 @@
       });
       list.addEventListener("click", e => { const r = e.target.closest(".a-row"); if (r) show(+r.dataset.i); });
       render();
-      // #partners points at the View 1/2 section; in View 3 jump to this one instead.
-      const jump = () => { if (document.documentElement.dataset.view === "3" && location.hash === "#partners") document.getElementById("partners-v3").scrollIntoView(); };
-      window.addEventListener("load", jump); window.addEventListener("hashchange", jump);
     })();
   </script>
 
   <div id="footer-slot"></div>
   <script src="partials.js"></script>
   <script>
-    // Team member cards (placeholders, as in Figma)
-    document.getElementById("people").innerHTML = Array.from({ length: 4 }, () => `
-      <div class="person">
-        <div class="avatar"></div>
-        <div class="info">
-          <p class="name">First Last</p>
-          <div class="meta t-body"><p class="op-80">Position</p><p class="op-80">Faculty/Major</p></div>
-          <a href="#" aria-label="LinkedIn"><img loading="lazy" decoding="async" class="li" src="assets/ic-linkedin.svg" alt=""></a>
-        </div>
-      </div>`).join("");
-
-
-    // View 2 team section
-    const teams = ["Presidential", "External", "Internal", "Events", "Finance", "Marketing", "SKYES", "Unify", "Second Savour", "NextSpark", "Alara", "Renovo"];
-    const tabsEl = document.getElementById("team-tabs");
-    tabsEl.innerHTML = teams.map((t, i) => `<button class="team-tab${i === 0 ? " active" : ""}" role="tab" aria-selected="${i === 0}">${t}</button>`).join("");
-    tabsEl.addEventListener("click", e => {
-      const tab = e.target.closest(".team-tab"); if (!tab) return;
-      tabsEl.querySelectorAll(".team-tab").forEach(b => { b.classList.toggle("active", b === tab); b.setAttribute("aria-selected", b === tab); });
-      tab.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "nearest" });
-    });
-    document.getElementById("tabs-next").addEventListener("click", () => tabsEl.scrollBy({ left: 400, behavior: "smooth" }));
-    document.getElementById("member-grid").innerHTML = Array.from({ length: 8 }, () => `
-      <div class="member">
-        <div class="photo"></div>
-        <div class="info">
-          <p class="name">First Last</p>
-          <div class="meta t-body"><p class="op-80">Position</p><p class="op-80">Faculty/Major</p></div>
-          <a href="#" aria-label="LinkedIn"><img loading="lazy" decoding="async" class="li" src="assets/ic-linkedin.svg" alt=""></a>
-        </div>
-      </div>`).join("");
-
     // Partner logos: exact box size + placement per cell from Figma.
     // c = centered in cell; otherwise [left, top]. crop = [left, top, width, height] in % for cropped fills.
     const P = [
@@ -265,16 +151,15 @@
       { w: 229, h: 183, at: [60.97, 9.6] },
       { w: 311, h: 75, at: [19.96, 63.6], crop: [0, -79.17, 100, 252.08] },
     ];
-    // View 1/2 grid cells are 352.011 × 203.75; View 3 cells are (1840 − 4·8)/5 × (1018.75 − 4·8)/5
-    [["partner-grid", 352.011, 203.75], ["partner-grid-v3", 361.6, 197.35]].forEach(([id, CW, CH]) => { const el = document.getElementById(id); if (el) el.innerHTML = P.map((p, i) => {
+    // Cells are (1840 − 4·8)/5 × (1018.75 − 4·8)/5
+    [["partner-grid-v3", 361.6, 197.35]].forEach(([id, CW, CH]) => { const el = document.getElementById(id); if (el) el.innerHTML = P.map((p, i) => {
       // positions/sizes are % of the cell so logos scale with the grid
       const pct = (v, of) => `${(v / of * 100).toFixed(3)}%`;
-      const v3 = id === "partner-grid-v3", k = v3 ? 0.8 : 1; // View 3: every logo centred and 80% of its Figma size
-      const pos = p.c || v3 ? "" : `left:${pct(p.at[0], CW)};top:${pct(p.at[1], CH)};`;
+      const k = 0.8; // every logo centred and 80% of its Figma size
       const img = p.crop
         ? `<img loading="lazy" decoding="async" class="crop" src="assets/partner-${i + 1}.png" alt="" style="left:${p.crop[0]}%;top:${p.crop[1]}%;width:${p.crop[2]}%;height:${p.crop[3]}%">`
         : `<img loading="lazy" decoding="async" src="assets/partner-${i + 1}.png" alt="">`;
-      return `<div class="partner-cell"><div class="logo${p.c || v3 ? " c" : ""}" style="${pos}width:${pct(p.w * k, CW)};height:${pct(p.h * k, CH)}">${img}</div></div>`;
+      return `<div class="partner-cell"><div class="logo c" style="width:${pct(p.w * k, CW)};height:${pct(p.h * k, CH)}">${img}</div></div>`;
     }).join(""); });
     // Scroll effects share one requestAnimationFrame per frame: every job measures first (read), then all
     // of them apply styles (write). Mixing reads and writes across separate scroll handlers forced the browser
@@ -286,7 +171,6 @@
       addEventListener("scroll", request, { passive: true }); addEventListener("resize", request);
       return { add(job) { jobs.push(job); request(); } };
     })();
-    const isV3 = () => document.documentElement.dataset.view === "3";
     const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     // Our Impact (about View 3): zooms in as it reaches the middle of the screen and back out as it leaves
@@ -298,7 +182,7 @@
       // ease(x): same sign and position at 0 as x, but slows to a stop near 0, so arriving at / leaving the pin is gradual
       const ease = x => Math.sign(x) * (Math.abs(x) - R * (1 - Math.exp(-Math.abs(x) / R)));
       frame.add({
-        read: () => isV3() ? { sb: sec.getBoundingClientRect(), vh: innerHeight } : null,
+        read: () => ({ sb: sec.getBoundingClientRect(), vh: innerHeight }),
         write: m => {
           if (!m) { el.style.transform = el.style.opacity = ""; return; }
           const view = m.vh - 72, mid = 72 + view / 2, sb = m.sb;
