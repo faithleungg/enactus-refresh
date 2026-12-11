@@ -2,6 +2,8 @@
 
 Static HTML/CSS/JS mockup of the Enactus SFU website revamp, built from the "V2" Figma section.
 
+**Live site:** https://enactus-refresh.vercel.app
+
 **Pages:** Home (`index.html`), About, Projects, Events, Competitions.
 
 **Branches:** `staging` is where changes are previewed first; `main` is production. Earlier design views (1 and 2) were removed and live on in git history.
