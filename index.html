@@ -104,20 +104,31 @@
     (function () {
       const v = document.getElementById("home-video"), btn = document.getElementById("home-video-sound");
       const VOLUME = 0.5;
-      let chosen = false, started = false;
+      let chosen = null, started = false; // chosen: the visitor's own mute choice (true/false), null until they press the button
       v.volume = VOLUME;
-      const sync = () => { btn.classList.toggle("muted", v.muted); btn.setAttribute("aria-label", v.muted ? "Unmute video" : "Mute video"); };
+      // The icon always mirrors what the video is actually doing, whatever changed it (our code, the browser, a loop).
+      const silent = () => v.muted || v.volume === 0;
+      const sync = () => { const s = silent(); btn.classList.toggle("muted", s); btn.setAttribute("aria-label", s ? "Unmute video" : "Mute video"); };
+      v.addEventListener("volumechange", () => {
+        if (chosen !== null && v.muted !== chosen) v.muted = chosen; // keep the visitor's choice, e.g. across loops
+        sync();
+      });
       const unlock = e => {
         if (btn.contains(e.target)) return; // the button handles its own click
         removeEventListener("pointerdown", unlock, true); removeEventListener("keydown", unlock, true);
-        if (!chosen) { v.muted = false; sync(); }
+        if (chosen === null) v.muted = false;
       };
-      const play = () => v.play().catch(() => {
-        if (v.muted) return;
-        v.muted = true; sync(); v.play().catch(() => {});
+      const play = () => v.play().catch(err => {
+        if (err.name !== "NotAllowedError" || v.muted) return; // e.g. AbortError from scrolling away mid-start: nothing was blocked
+        v.muted = true; v.play().catch(() => {});
         addEventListener("pointerdown", unlock, true); addEventListener("keydown", unlock, true);
       });
-      btn.addEventListener("click", () => { chosen = true; v.muted = !v.muted; if (!v.muted) v.volume = VOLUME; sync(); if (v.paused) play(); });
+      btn.addEventListener("click", () => {
+        chosen = !silent();             // silent now → visitor wants sound, and vice versa
+        if (!chosen && v.volume === 0) v.volume = VOLUME;
+        v.muted = chosen;
+        if (v.paused) play();
+      });
       new IntersectionObserver(([en]) => {
         if (en.isIntersecting) { if (!started) { started = true; v.preload = "auto"; } play(); }
         else v.pause();
