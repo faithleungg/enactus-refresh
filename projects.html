@@ -9,34 +9,21 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Anek+Latin:wght@500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="styles-v3.css">
-  <script>document.documentElement.dataset.view = "3"; // main shows View 3 only (all views live on the staging branch)</script>
 </head>
 <body data-page="projects">
   <div id="nav-slot"></div>
 
-  <main data-view-hide="3">
-    <!-- Header (170:3172) -->
-    <section class="page-header projects-header photo-bg">
-      <div class="bg" aria-hidden="true"><div class="img-wrap"><img src="assets/hero-bg.png" alt=""></div><div class="fade"></div></div>
-      <h1 class="t-display">Projects</h1>
-      <p class="t-lead op-80 fixed-w">The initiatives we’ve been working on.</p>
-    </section>
-
-    <!-- Project list (170:3175) -->
-    <section class="projects-list" id="list"></section>
-  </main>
-
   <!-- ===== View 3 — Projects (170:3147) ===== -->
-  <main class="v3" data-view-only="3">
+  <main class="v3">
     <section class="v3-head p-head">
-      <div class="bg" aria-hidden="true"><img src="assets/v3/projects-hero.jpg" alt=""><div class="fade"></div></div>
+      <div class="bg" aria-hidden="true"><img fetchpriority="high" decoding="async" src="assets/v3/projects-hero.jpg" alt=""><div class="fade"></div></div>
       <h1 class="h1">Projects</h1>
       <p class="p20 op-80">The initiatives we’ve been working on.</p>
     </section>
 
     <section class="p-grid">
       <article class="p-item">
-        <a class="p-art skyes" href="https://skyes-website.vercel.app/program-overview" target="_blank" rel="noopener"><img src="assets/v3/card-skyes.svg" alt="SKYES" style="left:27.83%;top:42.27%;width:44.42%;height:15.27%"></a>
+        <a class="p-art skyes" href="https://skyes-website.vercel.app/program-overview" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/v3/card-skyes.svg" alt="SKYES" style="left:27.83%;top:42.27%;width:44.42%;height:15.27%"></a>
         <div class="txt">
           <h2 class="h3">Skyes</h2>
           <p class="body">Empowering youth across South and Southeast Asia to become change makers in their communities. Through experiential learning and mentorship, students gain the skills and confidence to transform their ideas into impact.</p>
@@ -45,7 +32,7 @@
       </article>
       <article class="p-item">
         <a class="p-art unify" href="https://unifysocial.ca/" target="_blank" rel="noopener" aria-label="Unify website">
-          <img src="assets/v3/card-unify-mark.svg" alt="" style="left:24.499%;top:40.031%;width:14.578%;height:22.744%">
+          <img loading="lazy" decoding="async" src="assets/v3/card-unify-mark.svg" alt="" style="left:24.499%;top:40.031%;width:14.578%;height:22.744%">
           <span class="word" aria-hidden="true">unify</span>
         </a>
         <div class="txt">
@@ -55,7 +42,7 @@
         </div>
       </article>
       <article class="p-item">
-        <a class="p-art" href="https://www.nextsparklabs.com/" target="_blank" rel="noopener"><img class="full" src="assets/v3/card-nextspark.png" alt="NextSpark"></a>
+        <a class="p-art" href="https://www.nextsparklabs.com/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="full" src="assets/v3/card-nextspark.png" alt="NextSpark"></a>
         <div class="txt">
           <h2 class="h3">NextSpark</h2>
           <p class="body">NextSpark is a hands-on STEM education program that provides interactive kits and engaging workshops to help students learn science, technology and engineering through real-world applications. By combining fun, discovery-based learning with structured support, NextSpark empowers students to build STEM skills and confidence in an accessible and exciting way.</p>
@@ -63,7 +50,7 @@
         </div>
       </article>
       <article class="p-item">
-        <a class="p-art" href="https://secondsavour.ca/" target="_blank" rel="noopener"><img class="full" src="assets/v3/card-secondsavour.png" alt="Second Savour"></a>
+        <a class="p-art" href="https://secondsavour.ca/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" class="full" src="assets/v3/card-secondsavour.png" alt="Second Savour"></a>
         <div class="txt">
           <h2 class="h3">Second Savour</h2>
           <p class="body">Second Savour reduces food waste by upcycling discarded citrus peels into delicious candied treats. Founded by SFU students in Burnaby, BC, it transforms produce that would otherwise be thrown away into a sweet, sustainable snack — leaving no part of the fruit behind.</p>
@@ -72,9 +59,9 @@
       </article>
       <article class="p-item">
         <a class="p-art alara" href="https://www.instagram.com/alarasfu/" target="_blank" rel="noopener">
-          <img src="assets/v3/card-alara-photo.jpg" alt="" style="left:0;top:-115.82%;width:100%;height:255.6%">
+          <img loading="lazy" decoding="async" src="assets/v3/card-alara-photo.jpg" alt="" style="left:0;top:-115.82%;width:100%;height:255.6%">
           <span class="tint"></span>
-          <img src="assets/v3/card-alara.svg" alt="Alara" style="left:33.165%;top:39.876%;width:33.504%;height:20.05%">
+          <img loading="lazy" decoding="async" src="assets/v3/card-alara.svg" alt="Alara" style="left:33.165%;top:39.876%;width:33.504%;height:20.05%">
         </a>
         <div class="txt">
           <h2 class="h3">Alara</h2>
@@ -83,11 +70,11 @@
         </div>
       </article>
       <article class="p-item">
-        <a class="p-art renovo" href="https://www.instagram.com/renovo.ca/" target="_blank" rel="noopener"><img src="assets/v3/card-renovo.svg" alt="Renovo" style="left:28.993%;top:30.26%;width:42.071%;height:39.391%"></a>
+        <a class="p-art renovo" href="https://www.instagram.com/renovo.ca/" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="assets/v3/card-renovo.svg" alt="Renovo" style="left:28.993%;top:30.26%;width:42.071%;height:39.391%"></a>
         <div class="txt">
           <h2 class="h3">Renovo</h2>
-          <p class="body">Meet Alara, an eco-friendly bioplastic born from Earth’s waters, designed for Earth’s future. Alara is leveraging Earth’s natural resources to create a 100% biodegradable bioplastic to tackle the plastic pollution crisis, pushing the economy towards a more sustainable future.</p>
-          <p class="body op-60">Led by project managers Ruchi Sharma &amp; Joshua Li.</p>
+          <p class="body">Renovo is a not-for-profit that empowers Indigenous communities through multi-week business programs. Offering mentorship, hands-on start-up development, and seed funding opportunities, we renew purpose today, to reimagine tomorrow together.</p>
+          <p class="body op-60">Led by project manager Valeria Lozada.</p>
         </div>
       </article>
     </section>
@@ -95,24 +82,5 @@
 
   <div id="footer-slot"></div>
   <script src="partials.js"></script>
-  <script>
-    const projects = [
-      ["Skyes", "Empowering youth across South and Southeast Asia to become change makers in their communities. Through experiential learning and mentorship, students gain the skills and confidence to transform their ideas into impact.", "Led by project managers, Akshaj Shrestha & Avneet Khangura."],
-      ["Unify", "Unify is a digital platform that helps newcomers to Canada feel at home faster by combining trusted information, community connection, and personalized guidance in one place. Through practical lessons, an AI companion, and local events, Unify turns the challenges of settling in Canada into a clear, confident, and connected journey.", "Led by project manager, Siya Madaan."],
-      ["Second Savour", "Second Savour reduces food waste by upcycling discarded citrus peels into delicious candied treats. Founded by SFU students in Burnaby, BC, it transforms produce that would otherwise be thrown away into a sweet, sustainable snack — leaving no part of the fruit behind.", "Led by project managers Arianna Ha & Justin Cheung."],
-      ["NextSpark", "NextSpark is a hands-on STEM education program that provides interactive kits and engaging workshops to help students learn science, technology and engineering through real-world applications. By combining fun, discovery-based learning with structured support, NextSpark empowers students to build STEM skills and confidence in an accessible and exciting way.", "Led by project managers Ryan Liang & Joaquin Ofreneo"],
-      ["Alara", "Meet Alara, an eco-friendly bioplastic born from Earth’s waters, designed for Earth’s future. Alara is leveraging Earth’s natural resources to create a 100% biodegradable bioplastic to tackle the plastic pollution crisis, pushing the economy towards a more sustainable future.", "Led by project managers Ruchi Sharma & Joshua Li."],
-      ["Renovo", "Meet Alara, an eco-friendly bioplastic born from Earth’s waters, designed for Earth’s future. Alara is leveraging Earth’s natural resources to create a 100% biodegradable bioplastic to tackle the plastic pollution crisis, pushing the economy towards a more sustainable future.", "Led by project managers Ruchi Sharma & Joshua Li."],
-    ];
-    document.getElementById("list").innerHTML = projects.map(([name, desc, lead]) => `
-      <article class="project-item">
-        <div class="ph" role="img" aria-label="${name} photo placeholder"></div>
-        <div class="txt">
-          <h2 class="t-h1">${name}</h2>
-          <p class="t-body">${desc}</p>
-          <p class="t-body">${lead}</p>
-        </div>
-      </article>`).join("");
-  </script>
 </body>
 </html>

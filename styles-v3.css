@@ -1,9 +1,8 @@
-:root { --fill3: #131313; } /* View 3 container + footer fill (was #0a0a0a; lifted so cards read against the black page) */
 /* Enactus SFU — View 3 (Figma section 170:2408)
    Values mirror the Figma auto layout 1:1 at the 1920px frame width (1840px content).
    Fixed Figma widths become flex ratios / max-widths so the layout still holds at 1280–1440. */
 
-html[data-view="3"] body { background: #000; }
+body { background: #000; }
 
 /* ---------- Type ---------- */
 .v3 .h1 { font-weight: 700; font-size: 40px; line-height: 1.4; letter-spacing: -1px; }
@@ -15,7 +14,7 @@ html[data-view="3"] body { background: #000; }
 .v3 .op-50 { opacity: 0.5; }
 .v3 .op-60 { opacity: 0.6; }
 .v3 .op-80 { opacity: 0.8; }
-.v3 .gold { color: #ffe66d; }
+.v3 .gold { color: var(--brand-yellow); }
 
 /* ---------- Buttons ---------- */
 .v3 .btn3 {
@@ -61,7 +60,7 @@ html[data-view="3"] body { background: #000; }
 .v3-fbrand { display: flex; gap: 14.679px; align-items: flex-end; }
 .v3-flogo { display: grid; width: 34.733px; height: 36.132px; }
 .v3-flogo img { grid-area: 1 / 1; width: 100%; height: 100%; }
-.v3-fwordmark { font-weight: 700; font-size: 29.64px; line-height: 1.1; letter-spacing: -0.741px; color: var(--brand-yellow); text-shadow: 0 0 3.087px #ffc22080; white-space: nowrap; }
+.v3-fwordmark { font-weight: 700; font-size: 29.64px; line-height: 1.1; letter-spacing: -0.741px; color: var(--brand-yellow); white-space: nowrap; }
 .v3-fblurb { color: #fff; }
 .v3-fnews { display: flex; flex-direction: column; gap: 12px; width: 348px; max-width: 100%; }
 .v3-fhead { color: var(--footer-head); white-space: nowrap; }
@@ -146,6 +145,7 @@ html[data-view="3"] body { background: #000; }
 /* Hover state (190:9509): black fill + project photo at 30% */
 .v3 .h-card .hover-bg { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity .25s ease; pointer-events: none; }
 .v3 .h-card .hover-bg .ph { position: absolute; inset: 0; opacity: 0.3; overflow: hidden; }
+.v3 .h-card .hover-bg .ph:has(img[src*="nextspark"], img[src*="renovo"]) { opacity: 0.5; } /* these two photos are darker, so show more of them */
 .v3 .h-card .hover-bg img { position: absolute; max-width: none; object-fit: cover; } /* crops are Figma %s; cover stops them stretching when the card isn't 608×328 */
 .v3 .h-card .hover-bg img.cover { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .v3 .h-card .hover-bg img.cover.bottom { object-position: bottom; }
@@ -175,7 +175,7 @@ html[data-view="3"] body { background: #000; }
 @media (prefers-reduced-motion: reduce) { .v3 .a-impact { height: auto; } .v3 .a-impact > .stick { position: static; height: auto; } }
 .v3 .a-impact .copy { display: flex; flex-direction: column; gap: 24px; align-items: center; width: 704px; max-width: 100%; } /* widened with the 18px text so lines wrap like the 16px Figma copy */
 .v3 .a-impact .copy .body { font-size: 18px; line-height: 1.5; }
-.v3 .a-impact .hl { color: var(--highlight); }
+.v3 .a-impact .hl { color: var(--brand-yellow); }
 
 .v3 .a-sdg { display: flex; flex-direction: column; gap: 80px; align-items: center; padding: 100px 40px; width: 100%; }
 .v3 .a-sdg .row { display: flex; gap: 8px; align-items: center; width: 1124.23px; max-width: 100%; } /* 5 × 104.95 + 5 × 105.496 + 9 × 8 */
@@ -187,7 +187,11 @@ html[data-view="3"] body { background: #000; }
 .v3 .a-sdg::after { content: ""; flex: none; height: 75vh; margin-top: -80px; } /* room for the heading to stay centred while the icons scroll off */
 /* The heading's screen overlaps the end of the dome track, so its text rises into the space just under the icons
    during the last of the spin. Once centred it sticks while the icons scroll away (the ::after spacer = how long it stays). */
-.v3 .a-sdg h2 .say { display: inline-block; -webkit-mask-image: linear-gradient(to right, #000 calc(var(--rev, 1) * 180% - 80%), #0000 calc(var(--rev, 1) * 180%)); mask-image: linear-gradient(to right, #000 calc(var(--rev, 1) * 180% - 80%), #0000 calc(var(--rev, 1) * 180%)); } /* --rev 0→1 fades the text in from the left; the wide soft edge (80% of the line) keeps it gradual */
+.v3 .a-sdg h2 .say { display: inline-block; position: relative; overflow: hidden; padding-bottom: 0.1em; }
+/* fade-in: a black overlay slides off to the right as --rev goes 0 → 1. Moving it with transform keeps the
+   animation on the GPU (the old mask-image gradient had to be repainted every frame, which caused stutter). */
+.v3 .a-sdg h2 .say::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 180%; pointer-events: none; background: linear-gradient(to right, #0000 0%, #000 44.44%, #000 100%); will-change: transform; transform: translateX(calc((var(--rev, 1) * 180 - 80) / 1.8 * 1%)); }
+@media (prefers-reduced-motion: reduce) { .v3 .a-sdg h2 .say::after { display: none; } }
 @media (prefers-reduced-motion: reduce) { .v3 .a-sdg h2 { position: static; height: auto; margin: 0; } .v3 .a-sdg::after { display: none; } }
 /* SDG dome: icons ride a wide, flat arc spanning the window. While pinned, scrolling slides them along the arc just far enough to show all ten once; then the page glides to the heading. Positions are set in about.html JS. */
 .v3 .a-sdg .track { position: relative; width: calc(100% + 80px); margin: 0 -40px; height: calc(100vh - 72px + 160vh); }
@@ -314,13 +318,17 @@ html[data-view="3"] body { background: #000; }
 .v3 .c-sec { display: flex; flex-direction: column; gap: 40px; padding: 64px 40px; width: 100%; }
 .v3 .c-intro { display: flex; flex-direction: column; gap: 20px; color: var(--neutral-50); }
 .v3 .c-intro h2 { white-space: nowrap; }
-.v3 .c-intro p { width: 454px; max-width: 100%; }
+.v3 .c-intro p { width: 454px; max-width: 100%; opacity: 0.8; }
 .v3 .c-row { display: flex; gap: 6.522%; align-items: flex-start; width: 100%; } /* 120 / 1840 */
 .v3 .c-awards { flex: 931 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .v3 .c-award { display: flex; flex-direction: column; padding: 24px; border-radius: 4px; background: var(--fill3); width: 100%; color: var(--neutral-50); text-align: left; transition: background-color .15s ease; }
 .v3 button.c-award:hover { background: #222; }
 .v3 .c-award .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; }
 .v3 .c-award .top .gold { white-space: nowrap; }
+.v3 .c-award .ttl { display: flex; align-items: center; gap: 16px; }
+.v3 .c-award .chev { flex: none; width: 12px; height: 12px; opacity: 0.6; transition: transform .35s ease-in-out; } /* rounded triangle, same grey as the "Presenters" label (white at 60%); points right when closed */
+.v3 .c-award.open .chev { transform: rotate(90deg); }                                                 /* turns to point down when open */
+@media (prefers-reduced-motion: reduce) { .v3 .c-award .chev { transition: none; } }
 .v3 .c-award .det { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; transition: grid-template-rows .35s ease-in-out, margin-top .35s ease-in-out, opacity .35s ease-in-out; } /* eases open/closed */
 .v3 .c-award .det > * { min-height: 0; overflow: hidden; }
 .v3 .c-award.open .det { grid-template-rows: 1fr; margin-top: 40px; opacity: 1; }
@@ -344,7 +352,7 @@ html[data-view="3"] body { background: #000; }
 .v3 .c-years { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .v3 .c-year { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 24px; border-radius: 4px; background: var(--fill3); color: var(--neutral-50); }
 .v3 .c-year .c-credits { gap: 12px; }
-.v3 .c-year .p20 { color: #ffe66d; white-space: nowrap; align-self: center; }
+.v3 .c-year .p20 { color: var(--brand-yellow); white-space: nowrap; align-self: center; }
 
 /* ---------- Narrower desktops ---------- */
 @media (max-width: 1500px) {
