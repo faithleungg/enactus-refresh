@@ -326,7 +326,7 @@ body { background: #000; }
 .v3 .c-award .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; }
 .v3 .c-award .top .gold { white-space: nowrap; }
 .v3 .c-award .ttl { display: flex; align-items: center; gap: 12px; }
-.v3 .c-award .chev { flex: none; width: 16px; height: 16px; transition: transform .35s ease-in-out; } /* points right when closed */
+.v3 .c-award .chev { flex: none; width: 16px; height: 16px; opacity: 0.6; transition: transform .35s ease-in-out; } /* rounded triangle, same grey as the "Presenters" label (white at 60%); points right when closed */
 .v3 .c-award.open .chev { transform: rotate(90deg); }                                                 /* turns to point down when open */
 @media (prefers-reduced-motion: reduce) { .v3 .c-award .chev { transition: none; } }
 .v3 .c-award .det { display: grid; grid-template-rows: 0fr; margin-top: 0; opacity: 0; transition: grid-template-rows .35s ease-in-out, margin-top .35s ease-in-out, opacity .35s ease-in-out; } /* eases open/closed */
