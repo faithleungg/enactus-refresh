@@ -18,7 +18,7 @@
     <nav class="v3-nav-links">
       ${links.map(([k, l, h]) => `<a href="${h}"${k === page ? ' class="active" aria-current="page"' : ""}>${l}</a>`).join("")}
     </nav>
-    <button class="v3-nav-theme" aria-label="Toggle light/dark mode"><img loading="lazy" decoding="async" src="assets/v3/sun.svg" alt=""></button>
+    <button class="v3-nav-theme" type="button" aria-pressed="false" aria-label="Switch to light mode"><img decoding="async" src="assets/v3/sun.svg" alt=""></button>
   </header>`;
 
   const col3 = (title, items) => `
@@ -65,6 +65,34 @@
 
   document.getElementById("nav-slot").outerHTML = nav3;
   document.getElementById("footer-slot").outerHTML = footer3;
+
+  // Light/dark theme. <html data-theme> is already set before first paint by the inline <head> script
+  // (same localStorage key); here we wire the nav button, which shows a sun in dark mode and a moon in light.
+  const THEME_KEY = "enactus-theme", root = document.documentElement;
+  const themeBtn = document.querySelector(".v3-nav-theme"), themeImg = themeBtn.querySelector("img");
+  const showTheme = t => {
+    const light = t === "light";
+    themeBtn.setAttribute("aria-pressed", String(light));
+    themeBtn.setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode");
+    themeImg.src = light ? "assets/v3/moon.svg" : "assets/v3/sun.svg";
+  };
+  let animTimer = 0;
+  const setTheme = (t, animate) => {
+    if (t !== "light" && t !== "dark") t = "dark";
+    if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      clearTimeout(animTimer); root.classList.add("theme-anim"); // colours ease only on a switch, never on load
+      animTimer = setTimeout(() => root.classList.remove("theme-anim"), 300);
+    }
+    root.dataset.theme = t;
+    showTheme(t);
+  };
+  showTheme(root.dataset.theme === "light" ? "light" : "dark");
+  themeBtn.addEventListener("click", () => {
+    const t = root.dataset.theme === "light" ? "dark" : "light";
+    setTheme(t, true);
+    try { localStorage.setItem(THEME_KEY, t); } catch {}
+  });
+  addEventListener("storage", e => { if (e.key === THEME_KEY) setTheme(e.newValue, true); }); // other open tabs follow
 
   // Footer email icon: still opens the mailto: link, and also copies the address to the clipboard
   document.querySelector('.v3-fsocials a[href^="mailto:"]').addEventListener("click", e => {

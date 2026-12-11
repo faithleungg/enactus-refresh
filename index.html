@@ -7,8 +7,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Anek+Latin:wght@500&display=swap" rel="stylesheet">
+  <script>(function(){var t="dark";try{var s=localStorage.getItem("enactus-theme");if(s==="light"||s==="dark")t=s}catch(e){}document.documentElement.dataset.theme=t})();</script><!-- theme before first paint: no flash -->
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="styles-v3.css">
+  <link rel="stylesheet" href="light/home.css">
 </head>
 <body data-page="home">
   <div id="nav-slot"></div>
@@ -49,7 +51,21 @@
     <section class="h-values">
       <p class="h2">Our values drive us to challenge convention,<br>create meaningful impact, and continuously grow.</p>
       <div class="row">
-        <div class="box"><p class="ph-note">*metrics, to be added*</p></div>
+        <div class="box h-metrics" id="home-metrics">
+          <ul class="mm-sr">
+            <li>15+ Community Initiatives</li>
+            <li>1,200+ Members Involved</li>
+            <li>8,600+ Lives Impacted</li>
+            <li>115,000+ Volunteer Hours</li>
+          </ul>
+          <div class="mm-stage" aria-hidden="true">
+            <div class="mm-item"><p class="mm-num">15+</p><p class="mm-lab">Community Initiatives</p></div>
+            <div class="mm-item"><p class="mm-num">1,200+</p><p class="mm-lab">Members Involved</p></div>
+            <div class="mm-item"><p class="mm-num">8,600+</p><p class="mm-lab">Lives Impacted</p></div>
+            <div class="mm-item"><p class="mm-num">115,000+</p><p class="mm-lab">Volunteer Hours</p></div>
+            <div class="mm-ruler"><div class="mm-track"><div class="mm-ticks"></div><div class="mm-mks"></div></div></div>
+          </div>
+        </div>
         <div class="list">
           <div class="h-value"><img loading="lazy" decoding="async" src="assets/v3/construction.svg" alt=""><div class="txt"><h3 class="h3">Innovation</h3><p class="body">We bring innovation to all of our initiatives and push our projects past their limits. We strive to be better than we were yesterday.</p></div></div>
           <div class="h-value"><img loading="lazy" decoding="async" src="assets/v3/groups.svg" alt=""><div class="txt"><h3 class="h3">Connection</h3><p class="body">We foster a work hard play hard culture, bringing passion and joy to our work. We bring energy, purpose, and heart to everything we do.</p></div></div>
@@ -100,23 +116,27 @@
     // Home video: plays (with sound, at a low volume) once it's near the screen, pauses when scrolled away.
     // Browsers block autoplay with sound until the visitor has clicked/tapped/typed on the site, so if that
     // happens it starts muted and turns the sound on at the first click or keypress — unless the visitor has
-    // used the mute button themselves.
+    // used the mute button themselves. Their mute choice is remembered (localStorage), so it holds when they
+    // leave Home and come back, or return later, until they press the button again.
     (function () {
       const v = document.getElementById("home-video"), btn = document.getElementById("home-video-sound");
-      const VOLUME = 0.5;
-      let chosen = null, started = false; // chosen: the visitor's own mute choice (true/false), null until they press the button
+      const VOLUME = 0.5, KEY = "enactus-video-muted";
+      const store = { get() { try { return localStorage.getItem(KEY); } catch { return null; } }, set(m) { try { localStorage.setItem(KEY, m ? "1" : "0"); } catch {} } };
+      // chosen: the visitor's own choice — true = muted, false = sound on, null = never pressed the button
+      let chosen = store.get() === null ? null : store.get() === "1", started = false;
       v.volume = VOLUME;
+      if (chosen === true) v.muted = true;
       // The icon always mirrors what the video is actually doing, whatever changed it (our code, the browser, a loop).
       const silent = () => v.muted || v.volume === 0;
       const sync = () => { const s = silent(); btn.classList.toggle("muted", s); btn.setAttribute("aria-label", s ? "Unmute video" : "Mute video"); };
       v.addEventListener("volumechange", () => {
-        if (chosen !== null && v.muted !== chosen) v.muted = chosen; // keep the visitor's choice, e.g. across loops
+        if (chosen === true && !v.muted) v.muted = true; // a muted choice sticks, e.g. across loops
         sync();
       });
       const unlock = e => {
         if (btn.contains(e.target)) return; // the button handles its own click
         removeEventListener("pointerdown", unlock, true); removeEventListener("keydown", unlock, true);
-        if (chosen === null) v.muted = false;
+        if (chosen !== true) v.muted = false;
       };
       const play = () => v.play().catch(err => {
         if (err.name !== "NotAllowedError" || v.muted) return; // e.g. AbortError from scrolling away mid-start: nothing was blocked
@@ -125,6 +145,7 @@
       });
       btn.addEventListener("click", () => {
         chosen = !silent();             // silent now → visitor wants sound, and vice versa
+        store.set(chosen);
         if (!chosen && v.volume === 0) v.volume = VOLUME;
         v.muted = chosen;
         if (v.paused) play();
@@ -134,6 +155,96 @@
         else v.pause();
       }, { rootMargin: "200px 0px" }).observe(v);
       sync();
+    })();
+  </script>
+
+  <script>
+    // Home metrics: rebuilds enactus_metrics.mp4 (1328x1098, 30 fps) as a looping animation.
+    // All sizes are in video pixels × --u (CSS). Timings below were measured from the video frames.
+    (function () {
+      const box = document.getElementById("home-metrics");
+      if (!box) return;
+      const items = [...box.querySelectorAll(".mm-item")];
+      const track = box.querySelector(".mm-track"), ticks = box.querySelector(".mm-ticks"),
+            mksEl = box.querySelector(".mm-mks"), ruler = box.querySelector(".mm-ruler");
+      const N = items.length;
+      // The strip: tick i sits 24 px apart; every 4th is tall; every 32nd (24, 56) is the white marker.
+      // One transition scrolls exactly 32 ticks (768 px), so the strip is a repeating pattern and loops with no jump.
+      const STEP = 768, TICKS = 81; // 49 visible ticks + 32 to scroll through
+      const tick = (i, layer) => { const d = document.createElement("i"); d.className = "mm-t" + (i % 4 ? "" : " tall"); d.style.setProperty("--i", i); layer.appendChild(d); };
+      const mks = [];
+      for (let i = 0; i < TICKS; i++) {
+        if (i % 32 === 24) { const m = document.createElement("i"); m.className = "mm-mk"; m.style.setProperty("--i", i); mksEl.appendChild(m); mks.push(m); continue; }
+        tick(i, ticks);
+      }
+
+      // Timing (seconds). One metric every PERIOD; a transition starts HOLD0 s into the first one.
+      const PERIOD = 2.9, HOLD0 = 1.9, INTRO = 0.36;
+      const OUT0 = 0.02, OUT1 = 0.31;   // old number + label fade out (from transition start)
+      const IN0 = 0.655, IN1 = 1.04;     // new number + label fade in
+      const SLIDE = 1.1;                 // ruler slide length
+      // Ruler position (fraction of STEP) every 0.1 s of the slide, read off the video frames: slow start, fast middle, long settle.
+      const P = [0, .0039, .021, .066, .164, .342, .616, .8125, .923, .975, .995, 1];
+      // Monotone cubic (Fritsch–Carlson) through P, so the motion is smooth and never overshoots.
+      const n = P.length, h = SLIDE / (n - 1), dl = [], m = [];
+      for (let k = 0; k < n - 1; k++) dl.push((P[k + 1] - P[k]) / h);
+      for (let k = 0; k < n; k++) m.push(k === 0 || k === n - 1 ? 0 : (dl[k - 1] * dl[k] <= 0 ? 0 : 2 / (1 / dl[k - 1] + 1 / dl[k])));
+      const pos = s => {
+        if (s <= 0) return 0; if (s >= SLIDE) return 1;
+        const k = Math.min(n - 2, Math.floor(s / h)), t = (s - k * h) / h, t2 = t * t, t3 = t2 * t;
+        return (2 * t3 - 3 * t2 + 1) * P[k] + (t3 - 2 * t2 + t) * h * m[k] + (-2 * t3 + 3 * t2) * P[k + 1] + (t3 - t2) * h * m[k + 1];
+      };
+      const SHUTTER = 0.0114; // motion-blur length = speed × this (matches the smear in the video)
+      const lin = (x, a, b) => Math.min(1, Math.max(0, (x - a) / (b - a)));
+
+      const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+      let T = 0, last = 0, raf = 0, visible = false;
+      const uPx = () => ruler.getBoundingClientRect().width / 1156;
+      let u = 1;
+
+      function render() {
+        const op = new Array(N).fill(0);
+        let x = 0, smear = 0, rulerOp = 1;
+        const t = T - HOLD0;
+        if (t < 0) { op[0] = rulerOp = lin(T, 0, INTRO); }
+        else {
+          const k = Math.floor(t / PERIOD), s = t - k * PERIOD, from = k % N, to = (k + 1) % N;
+          op[from] = 1 - lin(s, OUT0, OUT1);
+          op[to] = Math.max(op[to], lin(s, IN0, IN1));
+          if (!reduce.matches && s < SLIDE) {
+            x = pos(s);
+            const v = (pos(s + 0.004) - pos(s - 0.004)) / 0.008 * STEP; // px/s in video pixels
+            smear = v * SHUTTER;
+          }
+        }
+        for (let i = 0; i < N; i++) items[i].style.opacity = op[i].toFixed(3);
+        track.style.transform = `translate3d(${(-x * STEP * u).toFixed(2)}px,0,0)`;
+        // Motion blur, horizontal only like the video: every tick and marker stretches along the motion by the
+        // smear length (scaleX) and dims to match, plus a touch of real blur to soften the edges.
+        // Dimming: a w-px line smeared over s px peaks at about w / sqrt(w² + k·s²) (k fitted to the video frames).
+        const moving = smear > 0.05;
+        ticks.style.setProperty("--sx", moving ? ((2 + smear) / 2).toFixed(3) : 1);
+        ticks.style.opacity = (2 / Math.sqrt(4 + 0.6 * smear * smear) * rulerOp).toFixed(3);
+        const mo = 6 / Math.sqrt(36 + 1.1 * smear * smear) * rulerOp;
+        for (const mk of mks) { mk.style.transform = moving ? `scaleX(${((6 + smear) / 6).toFixed(3)})` : ""; mk.style.opacity = mo.toFixed(3); }
+        const b = Math.min(1, smear / 24);
+        track.style.filter = b > 0.02 ? `blur(${(b * 0.8 * u).toFixed(2)}px)` : "";
+      }
+      function frame(now) {
+        raf = 0;
+        const dt = Math.min(0.1, (now - last) / 1000); last = now;
+        T += dt;
+        render();
+        if (visible) raf = requestAnimationFrame(frame);
+      }
+      function start() { if (raf || !visible || document.hidden) return; last = performance.now(); raf = requestAnimationFrame(frame); }
+      function stop() { if (raf) cancelAnimationFrame(raf); raf = 0; }
+      const measure = () => { u = uPx(); render(); };
+      new ResizeObserver(measure).observe(box);
+      new IntersectionObserver(es => { visible = es[es.length - 1].isIntersecting; visible ? start() : stop(); }).observe(box);
+      document.addEventListener("visibilitychange", () => { document.hidden ? stop() : start(); });
+      reduce.addEventListener("change", render);
+      measure();
     })();
   </script>
 

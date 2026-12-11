@@ -1,0 +1,38 @@
+/* Light theme — index.html only. Every rule must be scoped under html[data-theme="light"]. Loaded after styles-v3.css. */
+
+/* ---------- Hero ---------- */
+/* The photo sits at 15% opacity on the page; its bottom fade must melt into the (now white) page, not #0a0a0a. */
+html[data-theme="light"] .v3 .h-hero > .bg .fade { background: linear-gradient(to bottom, #ffffff00 58.401%, var(--overlay-to-bg)); }
+/* "View our Projects" outline button: the white arrow would vanish on the light button */
+html[data-theme="light"] .v3 .h-hero .btn3-outline img.arrow[src$="arrow-light.svg"] { content: url(../assets/v3/arrow-dark.svg); }
+
+/* ---------- Gallery ---------- */
+/* Letterbox colour behind the video before its poster paints */
+html[data-theme="light"] .v3 .h-video { background: var(--fill3); }
+
+/* ---------- Project cards ---------- */
+/* White logos -> dark copies on the light card fill */
+html[data-theme="light"] .v3 .h-card .logo img[src$="logo-skyes.svg"] { content: url(../assets/v3/light/logo-skyes.svg); }
+html[data-theme="light"] .v3 .h-card .logo img[src$="logo-unify.svg"] { content: url(../assets/v3/light/logo-unify.svg); }
+html[data-theme="light"] .v3 .h-card .logo img[src$="logo-nextspark.svg"] { content: url(../assets/v3/light/logo-nextspark.svg); }
+html[data-theme="light"] .v3 .h-card .logo img[src$="logo-renovo.png"] { content: url(../assets/v3/light/logo-renovo.png); }
+html[data-theme="light"] .v3 .h-card .logo img[src$="logo-alara.svg"] { content: url(../assets/v3/light/logo-alara.svg); }
+html[data-theme="light"] .v3 .h-card .logo img[src$="logo-secondsavour.svg"] { content: url(../assets/v3/light/logo-secondsavour.svg); }
+
+/* Hover / keyboard focus keeps the dark design (black fill + project photo at 30%), so the card content
+   goes back to its dark-mode colours: white logo, white title, light grey body. Text eases with the fill. */
+html[data-theme="light"] .v3 .h-card .txt .h3,
+html[data-theme="light"] .v3 .h-card .txt .body { transition: color .25s ease; }
+html[data-theme="light"] .v3 .h-card:is(:hover, :focus-visible) .logo img { content: normal; }
+html[data-theme="light"] .v3 .h-card:is(:hover, :focus-visible) .txt .h3 { color: #fff; }
+html[data-theme="light"] .v3 .h-card:is(:hover, :focus-visible) .txt .body { color: #d4d4d4; }
+
+/* ---------- Values: metrics box ---------- */
+/* Dark: a black panel (same as the page) with a thin white-30% border, white numbers, light-orange labels,
+   a grey ruler and a near-white marker. Light inverse: white panel, thin black-30% border, near-black numbers,
+   a darker orange label (#c2410c, 5.2:1 on white; #ff8a50 would be 2.3:1), a mid-grey ruler and a near-black marker. */
+html[data-theme="light"] .v3 .h-values .box { background: var(--page-bg); border-color: var(--border); }
+html[data-theme="light"] .v3 .h-metrics .mm-num { color: var(--text-strong); }
+html[data-theme="light"] .v3 .h-metrics .mm-lab { color: #c2410c; }
+html[data-theme="light"] .v3 .h-metrics .mm-t { background: #747474; }
+html[data-theme="light"] .v3 .h-metrics .mm-mk { background: #0a0a0a; }

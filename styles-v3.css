@@ -2,7 +2,7 @@
    Values mirror the Figma auto layout 1:1 at the 1920px frame width (1840px content).
    Fixed Figma widths become flex ratios / max-widths so the layout still holds at 1280–1440. */
 
-body { background: #000; }
+body { background: var(--page-bg); }
 
 /* ---------- Type ---------- */
 .v3 .h1 { font-weight: 700; font-size: 40px; line-height: 1.4; letter-spacing: -1px; }
@@ -14,7 +14,7 @@ body { background: #000; }
 .v3 .op-50 { opacity: 0.5; }
 .v3 .op-60 { opacity: 0.6; }
 .v3 .op-80 { opacity: 0.8; }
-.v3 .gold { color: var(--brand-yellow); }
+.v3 .gold { color: var(--accent-text); }
 
 /* ---------- Buttons ---------- */
 .v3 .btn3 {
@@ -29,12 +29,12 @@ body { background: #000; }
 .v3 .btn3-primary.t-light { color: var(--neutral-50); }
 .v3 .btn3-primary:hover { filter: brightness(1.08); }
 .v3 .btn3-outline { background: var(--bg); border: 1px solid var(--line-50); color: var(--slate-50); }
-.v3 .btn3-outline:hover { background: #171717; }
+.v3 .btn3-outline:hover { background: var(--btn-outline-hover); }
 
 /* ---------- Nav (Home 170:2410 — used on every page) ---------- */
 .v3-nav {
   display: flex; align-items: flex-start; justify-content: space-between;
-  width: 100%; padding: 24px 40px; background: #000;
+  width: 100%; padding: 24px 40px; background: var(--page-bg);
   position: sticky; top: 0; z-index: 50;
 }
 .v3-nav-logo { display: grid; width: 20.001px; height: 20.806px; }
@@ -60,13 +60,13 @@ body { background: #000; }
 .v3-fbrand { display: flex; gap: 14.679px; align-items: flex-end; }
 .v3-flogo { display: grid; width: 34.733px; height: 36.132px; }
 .v3-flogo img { grid-area: 1 / 1; width: 100%; height: 100%; }
-.v3-fwordmark { font-weight: 700; font-size: 29.64px; line-height: 1.1; letter-spacing: -0.741px; color: var(--brand-yellow); white-space: nowrap; }
-.v3-fblurb { color: #fff; }
+.v3-fwordmark { font-weight: 700; font-size: 29.64px; line-height: 1.1; letter-spacing: -0.741px; color: var(--accent-text); white-space: nowrap; }
+.v3-fblurb { color: var(--text-strong); }
 .v3-fnews { display: flex; flex-direction: column; gap: 12px; width: 348px; max-width: 100%; }
 .v3-fhead { color: var(--footer-head); white-space: nowrap; }
 .v3-finput {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 8px;
-  padding: 12px; border-radius: 8px; background: var(--neutral-50); border: 0.75px solid var(--neutral-200);
+  padding: 12px; border-radius: 8px; background: var(--input-bg); border: 0.75px solid var(--neutral-200);
 }
 .v3-finput input { flex: 1 1 auto; min-width: 0; border: 0; outline: none; background: transparent; font: inherit; letter-spacing: inherit; color: var(--surface-a0); }
 .v3-finput input::placeholder { color: var(--neutral-400); }
@@ -78,8 +78,8 @@ body { background: #000; }
 .v3-fmsg.show { opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .v3-fmsg { transition: none; } }
 .v3-fmsg:empty { display: none; }
-.v3-fmsg[data-state="ok"] { color: var(--brand-yellow); }
-.v3-fmsg[data-state="error"] { color: #ff8a70; }
+.v3-fmsg[data-state="ok"] { color: var(--accent-text); }
+.v3-fmsg[data-state="error"] { color: var(--error-text); }
 .v3-fsocial { display: flex; flex-direction: column; gap: 12px; }
 .v3-fsocials { display: flex; gap: 12px; align-items: center; }
 .v3-fsocials a { position: relative; width: 32px; height: 32px; transition: opacity .15s ease; }
@@ -90,7 +90,7 @@ body { background: #000; }
 .v3-fcol { display: flex; flex-direction: column; gap: 20px; }
 .v3-fcol:first-child { width: 108px; }
 .v3-fcol ul { list-style: none; display: flex; flex-direction: column; gap: 16px; }
-.v3-fcol a { color: #fff; white-space: nowrap; transition: opacity .15s ease; }
+.v3-fcol a { color: var(--text-strong); white-space: nowrap; transition: opacity .15s ease; }
 .v3-fcol a:hover { opacity: .7; }
 
 /* ---------- Photo page header (189:8086 / 170:3172 / 170:3330 / 189:7657) ---------- */
@@ -132,6 +132,21 @@ body { background: #000; }
 .v3 .h-values > p { width: 920px; max-width: 100%; color: var(--neutral-50); }
 .v3 .h-values .row { display: flex; gap: 40px; align-items: flex-start; width: 100%; }
 .v3 .h-values .box { flex: 910 1 0; min-width: 0; align-self: stretch; background: #000; border: 1px solid #ffffff4d; border-radius: 4px; padding: 80px; display: flex; align-items: center; justify-content: center; }
+/* Home metrics (rebuilt from enactus_metrics.mp4, 1328x1098). --u = 1 video px; the JS block before #footer-slot drives it. */
+.v3 .h-values .box.h-metrics { position: relative; overflow: hidden; display: block; min-height: 320px; } /* keeps the 80px padding: it sets the box width in the flex row; the stage covers the padding box */
+.v3 .h-metrics .mm-sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.v3 .h-metrics .mm-stage { position: absolute; inset: 0; container-type: size; --u: min(100cqw / 1328, 100cqh / 845); font-family: "DM Sans", sans-serif; font-variation-settings: "opsz" 40; } /* the video was set at 40px+, i.e. the largest optical size */
+.v3 .h-metrics .mm-item { position: absolute; inset: 0; will-change: opacity; }
+.v3 .h-metrics .mm-item:not(:first-child) { opacity: 0; }
+.v3 .h-metrics .mm-num, .v3 .h-metrics .mm-lab { position: absolute; left: 0; right: 0; margin: 0; text-align: center; white-space: nowrap; line-height: 1; }
+.v3 .h-metrics .mm-num { top: 46.7%; transform: translateY(-.49em); font-size: calc(205 * var(--u)); font-weight: 600; color: #fff; }
+.v3 .h-metrics .mm-lab { top: calc(46.7% + 154.5 * var(--u)); transform: translateY(-.49em); font-size: calc(40 * var(--u)); font-weight: 500; color: #ff8a50; }
+.v3 .h-metrics .mm-ruler { position: absolute; left: 50%; bottom: calc(66 * var(--u)); width: calc(1156 * var(--u)); height: calc(58 * var(--u)); transform: translateX(-50%); overflow: hidden; }
+.v3 .h-metrics .mm-track, .v3 .h-metrics .mm-ticks, .v3 .h-metrics .mm-mks { position: absolute; inset: 0; }
+.v3 .h-metrics .mm-t { position: absolute; bottom: 0; left: calc(var(--i) * 24 * var(--u)); width: max(1px, calc(2 * var(--u))); height: calc(28 * var(--u)); background: #8b8b8b; transform: scaleX(var(--sx, 1)); }
+.v3 .h-metrics .mm-t.tall { height: 100%; }
+/* no will-change on the ruler: it is small and cheap to repaint, and a promoted layer dropped tiles of the 1px ticks in testing */
+.v3 .h-metrics .mm-mk { position: absolute; bottom: 0; left: calc((var(--i) * 24 - 2) * var(--u)); width: calc(6 * var(--u)); height: 100%; background: #fcfdfc; }
 /* placeholder notes over content that is still coming */
 .v3 .ph-note { font-size: 14px; line-height: 1.4; font-style: italic; color: var(--neutral-50); opacity: .7; text-align: center; }
 .v3 .h-values .list { flex: 890 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; justify-content: center; }
@@ -163,7 +178,7 @@ body { background: #000; }
 .v3 .h-card .logo .mask { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-mode: alpha; mask-mode: alpha; }
 .v3 .h-card .logo .mask img { width: 100%; height: 100%; }
 .v3 .h-card .txt { position: relative; display: flex; flex-direction: column; gap: 16px; width: 100%; }
-.v3 .h-card .txt .h3 { color: #fff; }
+.v3 .h-card .txt .h3 { color: var(--text-strong); }
 .v3 .h-card .txt .body { color: var(--neutral-300); line-height: 1.5; }
 
 /* =====================================================================
@@ -183,7 +198,7 @@ body { background: #000; }
 @media (prefers-reduced-motion: reduce) { .v3 .a-impact { height: auto; } .v3 .a-impact > .stick { position: static; height: auto; } }
 .v3 .a-impact .copy { display: flex; flex-direction: column; gap: 24px; align-items: center; width: 704px; max-width: 100%; } /* widened with the 18px text so lines wrap like the 16px Figma copy */
 .v3 .a-impact .copy .body { font-size: 18px; line-height: 1.5; }
-.v3 .a-impact .hl { color: var(--brand-yellow); }
+.v3 .a-impact .hl { color: var(--accent-text); }
 
 .v3 .a-sdg { display: flex; flex-direction: column; gap: 80px; align-items: center; padding: 100px 40px; width: 100%; }
 .v3 .a-sdg .row { display: flex; gap: 8px; align-items: center; width: 1124.23px; max-width: 100%; } /* 5 × 104.95 + 5 × 105.496 + 9 × 8 */
@@ -212,12 +227,12 @@ body { background: #000; }
 .v3 .a-sdg .wheel .tile { position: absolute; left: 0; top: 0; width: var(--t, 180px); height: auto; aspect-ratio: 105 / 101.276; flex: none; will-change: transform; }
 @media (prefers-reduced-motion: reduce) { .v3 .a-sdg .track { height: auto; } .v3 .a-sdg .pin { position: static; height: auto; } }
 
-.v3 .a-team { display: flex; flex-direction: column; gap: 40px; padding: 64px 40px; width: 100%; background: #000; scroll-margin-top: 110px; }
+.v3 .a-team { display: flex; flex-direction: column; gap: 40px; padding: 64px 40px; width: 100%; background: var(--page-bg); scroll-margin-top: 110px; }
 .v3 .a-team .head { display: flex; flex-direction: column; gap: 12px; color: var(--neutral-50); }
 .v3 .a-team .head h2 { width: 920px; max-width: 100%; }
 .v3 .a-team .head p { width: 777.056px; max-width: 100%; }
 .v3 .a-team .body3 { display: flex; flex-direction: column; gap: 40px; width: 100%; overflow: hidden; }
-.v3 .a-tabs { display: flex; gap: 40px; align-items: flex-start; width: 100%; border-bottom: 1px solid #ffffff33; overflow-x: auto; scrollbar-width: none; }
+.v3 .a-tabs { display: flex; gap: 40px; align-items: flex-start; width: 100%; border-bottom: 1px solid var(--border-soft); overflow-x: auto; scrollbar-width: none; }
 .v3 .a-tabs::-webkit-scrollbar { display: none; }
 .v3 .a-tab {
   display: flex; align-items: center; padding: 20px 0; flex-shrink: 0;
@@ -229,14 +244,14 @@ body { background: #000; }
 .v3 .a-tab.active { opacity: 1; border-bottom-color: var(--primary); }
 .v3 .a-team .row { --team-h: calc(7 * 65.2px + 6 * 8px); display: flex; gap: 80px; align-items: flex-start; width: 100%; }
 .v3 .a-list { flex: 1246 1 0; min-width: 0; display: flex; flex-direction: column; gap: 8px; color: var(--neutral-50);
-  max-height: var(--team-h); overflow-y: auto; overscroll-behavior-y: auto; /* at the end of the list, the wheel/trackpad carries on scrolling the page */ scrollbar-width: thin; scrollbar-color: #3a3a3a transparent; } /* shows 7 rows (20+25.2+20 each), the rest scroll */
+  max-height: var(--team-h); overflow-y: auto; overscroll-behavior-y: auto; /* at the end of the list, the wheel/trackpad carries on scrolling the page */ scrollbar-width: thin; scrollbar-color: var(--scrollbar-thumb) transparent; } /* shows 7 rows (20+25.2+20 each), the rest scroll */
 .v3 .a-list > .a-row { flex-shrink: 0; }
 .v3 .a-row {
   display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; width: 100%;
   padding: 20px 24px; border-radius: 4px; background: var(--fill3); text-align: left; white-space: nowrap; align-items: center;
   transition: background-color .15s ease;
 }
-.v3 .a-row:hover, .v3 .a-row.active { background: #222; }
+.v3 .a-row:hover, .v3 .a-row.active { background: var(--fill-hover); }
 .v3 .a-row .name { font-weight: 500; font-size: 18px; line-height: 1.4; letter-spacing: -0.27px; }
 .v3 .a-row .name { overflow: hidden; text-overflow: ellipsis; }
 .v3 .a-row .role { flex-shrink: 0; font-weight: 400; font-size: 16px; line-height: 1.4; letter-spacing: -0.4px; opacity: 0.5; }
@@ -280,7 +295,7 @@ body { background: #000; }
 .v3 .p-art.alara .tint { inset: 0; background: #3248094d; }
 .v3 .p-art.renovo { background: #112250; }
 .v3 .p-item .txt { display: flex; flex-direction: column; gap: 20px; width: 100%; padding-right: 20px; color: var(--neutral-50); }
-.v3 .p-item .txt .h3 { color: #fff; }
+.v3 .p-item .txt .h3 { color: var(--text-strong); }
 
 /* =====================================================================
    EVENTS (170:3305)
@@ -290,7 +305,7 @@ body { background: #000; }
 .v3 .e-main { display: flex; gap: 80px; align-items: flex-start; padding: 64px 40px; width: 100%; }
 .v3 .e-col { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 40px; }
 .v3 .e-main > .e-col:first-child { flex: 0 0 clamp(252px, 17.5vw, 400px); } /* 252px just fits the "Upcoming Events" heading (251px) */ /* narrower Upcoming column gives Past Events room so each description fits beside its dot */
-.v3 .e-col > h2 { color: #fff; white-space: nowrap; }
+.v3 .e-col > h2 { color: var(--text-strong); white-space: nowrap; }
 .v3 .e-empty { display: flex; flex-direction: column; gap: 40px; align-items: flex-start; padding: 24px; border-radius: 4px; background: var(--fill3); width: 812px; max-width: 100%; }
 .v3 .e-empty > img { width: 32px; height: 32px; }
 .v3 .e-empty .b { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
@@ -309,7 +324,7 @@ body { background: #000; }
   padding: 12px; border-radius: 4px; background: var(--fill3); width: 100%; color: var(--neutral-50);
   transition: background-color .15s ease;
 }
-.v3 .e-card:hover { background: #222; }
+.v3 .e-card:hover { background: var(--fill-hover); }
 .v3 .e-card > img { width: 100px; height: 100px; border-radius: 4px; object-fit: cover; flex-shrink: 0; }
 .v3 .e-card .txt { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; gap: 10px; }
 
@@ -330,7 +345,7 @@ body { background: #000; }
 .v3 .c-row { display: flex; gap: 6.522%; align-items: flex-start; width: 100%; } /* 120 / 1840 */
 .v3 .c-awards { flex: 931 1 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .v3 .c-award { display: flex; flex-direction: column; padding: 24px; border-radius: 4px; background: var(--fill3); width: 100%; color: var(--neutral-50); text-align: left; transition: background-color .15s ease; }
-.v3 button.c-award:hover { background: #222; }
+.v3 button.c-award:hover { background: var(--fill-hover); }
 .v3 .c-award .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; width: 100%; }
 .v3 .c-award .top .gold { white-space: nowrap; }
 .v3 .c-award .ttl { display: flex; align-items: center; gap: 16px; }
@@ -358,14 +373,24 @@ body { background: #000; }
 .v3 .c-nat .photo { flex: 791 1 0; min-width: 0; align-self: stretch; position: relative; border-radius: 4px; overflow: hidden; } /* matches the left column's height */
 .v3 .c-nat .photo img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 50% 30%; }
 
-.v3 .c-prev { display: flex; flex-direction: column; gap: 24px; padding: 64px 40px; width: 100%; border-top: 1px solid #ffffff33; }
+.v3 .c-prev { display: flex; flex-direction: column; gap: 24px; padding: 64px 40px; width: 100%; border-top: 1px solid var(--border-soft); }
 .v3 .c-prev > .h3 { color: var(--neutral-50); }
 .v3 .c-years { display: flex; flex-direction: column; gap: 8px; width: 100%; }
 .v3 .c-year { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; padding: 24px; border-radius: 4px; background: var(--fill3); color: var(--neutral-50); }
 .v3 .c-year .c-credits { gap: 12px; }
-.v3 .c-year .p20 { color: var(--brand-yellow); white-space: nowrap; align-self: center; }
+.v3 .c-year .p20 { color: var(--accent-text); white-space: nowrap; align-self: center; }
 
 /* ---------- Narrower desktops ---------- */
 @media (max-width: 1500px) {
   .v3 .c-credits > div > :last-child { white-space: normal; }
 }
+
+/* =====================================================================
+   LIGHT THEME — shared nav + footer (tokens live in styles.css; page rules live in light/<page>.css)
+   ===================================================================== */
+html[data-theme="light"] .v3-fsocials img[src$="social-ig.svg"] { content: url(assets/v3/light/social-ig.svg); }
+html[data-theme="light"] .v3-fsocials img[src$="social-li.svg"] { content: url(assets/v3/light/social-li.svg); }
+html[data-theme="light"] .v3-fsocials img[src$="social-mail.svg"] { content: url(assets/v3/light/social-mail.svg); }
+html[data-theme="light"] .v3-finput img[src$="news-arrow.svg"] { content: url(assets/v3/light/news-arrow.svg); }
+html[data-theme="light"] .v3-finput button { background: #0000000f; }          /* light grey box behind the dark arrow */
+html[data-theme="light"] .v3-finput:focus-within button { background: #0000001f; }

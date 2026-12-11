@@ -1,6 +1,12 @@
 /* Enactus SFU — shared tokens + base. Page styles live in styles-v3.css. */
 
-:root {
+/* Theme: <html data-theme="dark|light"> is set by an inline <head> script (localStorage "enactus-theme")
+   and toggled by the nav sun/moon button (partials.js). Dark is the default and the original design.
+   The block below is the DARK token set. It also applies inside .v3-head (photo page headers) and any
+   [data-theme="dark"] element while the page is light, so text over photos stays white. */
+:root,
+html[data-theme="light"] .v3-head,
+html[data-theme="light"] [data-theme="dark"] {
   --bg: #0a0a0a;
   --black: #000;
   --neutral-50: #fafafa;
@@ -16,6 +22,45 @@
   --footer-head: var(--brand-yellow);
   --line-50: #ffffff80;
   --fill3: #131313; /* container + footer fill, lifted so cards read against the black page */
+  /* semantic tokens (added for light mode; these dark values equal the literals they replaced) */
+  --page-bg: #000;            /* body + nav background */
+  --text-strong: #fff;        /* pure-white text (footer links, some card titles) */
+  --accent-text: var(--brand-yellow); /* yellow used as TEXT or thin lines; FILLS keep --brand-yellow */
+  --fill-hover: #222;         /* hover/active fill of --fill3 rows and cards */
+  --btn-outline-hover: #171717;
+  --border: #ffffff4d;        /* thin container borders */
+  --border-soft: #ffffff33;   /* dividers (tab rail, section rules) */
+  --overlay-to-bg: #000;      /* gradients that blend into the page background */
+  --input-bg: #fafafa;        /* newsletter field */
+  --error-text: #ff8a70;
+  --scrollbar-thumb: #3a3a3a;
+}
+
+/* LIGHT token set: same names, light values. Only overrides; anything not listed keeps its dark value. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #fafafa;
+  --neutral-50: #0a0a0a;      /* primary text (was near-white) */
+  --neutral-200: #d4d4d4;     /* field border */
+  --neutral-300: #404040;     /* secondary text: 9.3:1 on --fill3 */
+  --neutral-400: #737373;     /* placeholder: 4.7:1 on white */
+  --neutral-500: #737373;     /* muted nav links: 4.7:1 on white */
+  --slate-50: #0f172a;
+  --gray-400: #4a5565;        /* muted footer link: 6.8:1 on --fill3 */
+  --line-50: #00000080;
+  --fill3: #f2f2f2;           /* cards, containers, footer */
+  --footer-head: var(--accent-text);
+  --page-bg: #fff;
+  --text-strong: #0a0a0a;
+  --accent-text: #866000;     /* dark gold: 5.7:1 on white, 5.1:1 on --fill3, 4.5:1 on --fill-hover */
+  --fill-hover: #e8e8e8;
+  --btn-outline-hover: #ebebeb;
+  --border: #0000004d;
+  --border-soft: #00000026;
+  --overlay-to-bg: #fff;
+  --input-bg: #fff;
+  --error-text: #b3361a;      /* 5.4:1 on --fill3 */
+  --scrollbar-thumb: #c4c4c4;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -24,7 +69,7 @@ body {
   font-family: "DM Sans", system-ui, sans-serif;
   font-optical-sizing: auto;
   font-variation-settings: "opsz" 14;
-  background: var(--black);
+  background: var(--page-bg);
   color: var(--neutral-50);
 }
 a { color: inherit; text-decoration: none; }
@@ -45,3 +90,8 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 .partner-cell .logo.c { left: 50%; top: 50%; transform: translate(-50%, -50%); }
 .partner-cell .logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; max-width: none; }
 .partner-cell .logo img.crop { inset: auto; object-fit: fill; }
+
+/* Theme switch: colours ease for 0.25s only while the button is pressed (partials.js adds .theme-anim briefly). */
+html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after {
+  transition: background-color .25s ease, color .25s ease, border-color .25s ease, fill .25s ease, stroke .25s ease !important;
+}
