@@ -103,7 +103,7 @@
     // used the mute button themselves.
     (function () {
       const v = document.getElementById("home-video"), btn = document.getElementById("home-video-sound");
-      const VOLUME = 0.3;
+      const VOLUME = 0.5;
       let chosen = false, started = false;
       v.volume = VOLUME;
       const sync = () => { btn.classList.toggle("muted", v.muted); btn.setAttribute("aria-label", v.muted ? "Unmute video" : "Mute video"); };
