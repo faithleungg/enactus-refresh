@@ -193,6 +193,7 @@ button { font: inherit; background: none; border: 0; cursor: pointer; color: inh
 } /* logo pinned top, text pinned bottom; 24px is the minimum gap */
 .project-card .hover-bg { position: absolute; inset: 0; pointer-events: none; background: #000; opacity: 0; transition: opacity .25s ease; }
 .project-card .hover-bg .ph { position: absolute; inset: 0; opacity: 0.3; overflow: hidden; }
+.project-card .hover-bg .ph:has(img[src*="nextspark"], img[src*="renovo"]) { opacity: 0.5; } /* these two photos are darker, so show more of them */
 .project-card .hover-bg img { position: absolute; max-width: none; }
 .project-card:hover .hover-bg { opacity: 1; }
 .project-card .logo { position: relative; height: 40px; flex-shrink: 0; }

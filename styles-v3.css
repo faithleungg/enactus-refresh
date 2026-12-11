@@ -146,6 +146,7 @@ html[data-view="3"] body { background: #000; }
 /* Hover state (190:9509): black fill + project photo at 30% */
 .v3 .h-card .hover-bg { position: absolute; inset: 0; background: #000; opacity: 0; transition: opacity .25s ease; pointer-events: none; }
 .v3 .h-card .hover-bg .ph { position: absolute; inset: 0; opacity: 0.3; overflow: hidden; }
+.v3 .h-card .hover-bg .ph:has(img[src*="nextspark"], img[src*="renovo"]) { opacity: 0.5; } /* these two photos are darker, so show more of them */
 .v3 .h-card .hover-bg img { position: absolute; max-width: none; object-fit: cover; } /* crops are Figma %s; cover stops them stretching when the card isn't 608×328 */
 .v3 .h-card .hover-bg img.cover { inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .v3 .h-card .hover-bg img.cover.bottom { object-position: bottom; }
