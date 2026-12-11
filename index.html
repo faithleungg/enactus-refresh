@@ -33,9 +33,10 @@
         <div class="tile"><img loading="lazy" decoding="async" src="assets/v3/home-2.jpg" alt=""></div>
       </div>
       <div class="h-video">
-        <p class="ph-note">*video, to be put in soon*</p>
-        <img loading="lazy" decoding="async" src="assets/video-poster.jpg" alt="Enactus SFU highlight video">
-        <button class="audio-toggle muted" aria-label="Unmute video" onclick="this.classList.toggle('muted'); this.setAttribute('aria-label', this.classList.contains('muted') ? 'Unmute video' : 'Mute video')">
+        <video id="home-video" loop playsinline preload="none" poster="assets/v3/home-video-poster.jpg" aria-label="Enactus SFU journey video">
+          <source src="assets/v3/home-video.mp4" type="video/mp4">
+        </video>
+        <button class="audio-toggle" id="home-video-sound" aria-label="Mute video">
           <img loading="lazy" decoding="async" src="assets/v3/audio.svg" alt=""><span class="slash"></span>
         </button>
       </div>
@@ -92,6 +93,36 @@
           <div class="logo" role="img" aria-label="${name} logo">${logo}</div>
           <div class="txt"><h3 class="h3">${name}</h3><p class="body">${desc}</p></div>
         </a>`).join("");
+    })();
+  </script>
+
+  <script>
+    // Home video: plays (with sound, at a low volume) once it's near the screen, pauses when scrolled away.
+    // Browsers block autoplay with sound until the visitor has clicked/tapped/typed on the site, so if that
+    // happens it starts muted and turns the sound on at the first click or keypress — unless the visitor has
+    // used the mute button themselves.
+    (function () {
+      const v = document.getElementById("home-video"), btn = document.getElementById("home-video-sound");
+      const VOLUME = 0.3;
+      let chosen = false, started = false;
+      v.volume = VOLUME;
+      const sync = () => { btn.classList.toggle("muted", v.muted); btn.setAttribute("aria-label", v.muted ? "Unmute video" : "Mute video"); };
+      const unlock = e => {
+        if (btn.contains(e.target)) return; // the button handles its own click
+        removeEventListener("pointerdown", unlock, true); removeEventListener("keydown", unlock, true);
+        if (!chosen) { v.muted = false; sync(); }
+      };
+      const play = () => v.play().catch(() => {
+        if (v.muted) return;
+        v.muted = true; sync(); v.play().catch(() => {});
+        addEventListener("pointerdown", unlock, true); addEventListener("keydown", unlock, true);
+      });
+      btn.addEventListener("click", () => { chosen = true; v.muted = !v.muted; if (!v.muted) v.volume = VOLUME; sync(); if (v.paused) play(); });
+      new IntersectionObserver(([en]) => {
+        if (en.isIntersecting) { if (!started) { started = true; v.preload = "auto"; } play(); }
+        else v.pause();
+      }, { rootMargin: "200px 0px" }).observe(v);
+      sync();
     })();
   </script>
 
